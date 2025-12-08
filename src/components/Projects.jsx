@@ -50,6 +50,17 @@ const Projects = () => {
                         techStack={["Vite", "Tailwind"]}
                     />
                 </a>
+                <a
+                    href="https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/"
+                    target="_blank"
+                >
+                    <ProjectItem
+                        img="/assets/weather-app_screenshot.png"
+                        title="Weather App"
+                        description="Responsive weather application"
+                        techStack={["Vite", "Tailwind"]}
+                    />
+                </a>
                 <a href="">
                     <ProjectItem
                         img="/assets/portfolio.png"
