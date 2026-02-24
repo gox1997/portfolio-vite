@@ -29,6 +29,17 @@ const Projects = () => {
                     />
                 </a>
                 <a
+                    href="https://ecommerce-app-virid-two.vercel.app/"
+                    target="_blank"
+                >
+                    <ProjectItem
+                        img="/assets/shop-screenshot.png"
+                        title="E-commerce App"
+                        description="Responsive e-commerce application with product listings and cart functionality"
+                        techStack={["Vite", "Tailwind"]}
+                    />
+                </a>
+                <a
                     href="https://qr-code-component-theta-ten.vercel.app/"
                     target="_blank"
                 >
