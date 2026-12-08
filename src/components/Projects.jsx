@@ -18,7 +18,7 @@ const Projects = () => {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <a
-                    href="https://property-booking-manager.vercel.app/"
+                    href="https://property-booking-manager.vercel.app"
                     target="_blank"
                 >
                     <ProjectItem
@@ -30,7 +30,7 @@ const Projects = () => {
                 </a>
 
                 <a
-                    href="https://chat-app-scaledrone-six.vercel.app/"
+                    href="https://chat-app-scaledrone-six.vercel.app"
                     target="_blank"
                 >
                     <ProjectItem
@@ -41,7 +41,7 @@ const Projects = () => {
                     />
                 </a>
                 <a
-                    href="https://ecommerce-app-virid-two.vercel.app/"
+                    href="https://ecommerce-app-virid-two.vercel.app"
                     target="_blank"
                 >
                     <ProjectItem
@@ -52,10 +52,7 @@ const Projects = () => {
                     />
                 </a>
 
-                <a
-                    href="https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/"
-                    target="_blank"
-                >
+                <a href="weather-app-alpha-virid-50.vercel.app" target="_blank">
                     <ProjectItem
                         img="/assets/weather-app_screenshot.png"
                         title="Weather App"
