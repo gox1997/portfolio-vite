@@ -45,7 +45,7 @@ const Skills = () => {
                 </h1>
 
                 <p className="max-w-2xl text-center text-lg text-gray-600 mb-12">
-                    I am a Frontend developer with a strong foundation in HTML,
+                    I am a Software Developer with a strong foundation in HTML,
                     CSS, JavaScript and React.js. I&apos;ve built several
                     personal projects and I&apos;m proficient in modern
                     development tools and version control.

@@ -11,7 +11,7 @@ const Projects = () => {
             </h1>
 
             <p className="max-w-2xl text-center text-xl text-gray-600 mb-12">
-                Explore my frontend development journey through these projects.
+                Explore my software development journey through these projects.
                 From real-time applications to responsive components, each
                 project demonstrates my growing expertise in modern web
                 technologies.
