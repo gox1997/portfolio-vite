@@ -18,6 +18,18 @@ const Projects = () => {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <a
+                    href="https://property-booking-manager.vercel.app/"
+                    target="_blank"
+                >
+                    <ProjectItem
+                        img="/assets/promanage.png"
+                        title="Property booking manager "
+                        description="A property-management app."
+                        techStack={["Next.js", "TypeScript", "Supabase"]}
+                    />
+                </a>
+
+                <a
                     href="https://chat-app-scaledrone-six.vercel.app/"
                     target="_blank"
                 >
@@ -39,28 +51,7 @@ const Projects = () => {
                         techStack={["Vite", "Tailwind"]}
                     />
                 </a>
-                <a
-                    href="https://qr-code-component-theta-ten.vercel.app/"
-                    target="_blank"
-                >
-                    <ProjectItem
-                        img="/assets/qr.png"
-                        title="QR code component"
-                        description="Clean QR code component with modern design"
-                        techStack={["HTML", "CSS"]}
-                    />
-                </a>
-                <a
-                    href="https://to-do-app-theta-gold.vercel.app//"
-                    target="_blank"
-                >
-                    <ProjectItem
-                        img="/assets/to-do.png"
-                        title="To-do App"
-                        description="Responsive task management application"
-                        techStack={["Vite", "Tailwind"]}
-                    />
-                </a>
+
                 <a
                     href="https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/"
                     target="_blank"
@@ -69,14 +60,6 @@ const Projects = () => {
                         img="/assets/weather-app_screenshot.png"
                         title="Weather App"
                         description="Responsive weather application"
-                        techStack={["Vite", "Tailwind"]}
-                    />
-                </a>
-                <a href="">
-                    <ProjectItem
-                        img="/assets/portfolio.png"
-                        title="Portfolio"
-                        description="Personal portfolio built with React & Tailwind CSS"
                         techStack={["Vite", "Tailwind"]}
                     />
                 </a>
