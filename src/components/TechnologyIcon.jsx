@@ -17,31 +17,29 @@ import {
 import { FiActivity, FiCloud, FiCode, FiLayers, FiRadio, FiShield } from "react-icons/fi";
 
 const technologyIcons = {
-  "JavaScript": SiJavascript,
-  "React": SiReact,
-  "HTML5": SiHtml5,
+  JavaScript: SiJavascript,
+  React: SiReact,
+  HTML5: SiHtml5,
   "CSS3": SiCss3,
   "Tailwind CSS": SiTailwindcss,
-  "Vite": SiVite,
+  Vite: SiVite,
   "Next.js": SiNextdotjs,
-  "TypeScript": SiTypescript,
-  "Supabase": SiSupabase,
+  TypeScript: SiTypescript,
+  Supabase: SiSupabase,
   "Supabase Auth": SiSupabase,
-  "PostgreSQL": SiPostgresql,
-  "Git": SiGit,
-  "GitHub": SiGithub,
+  PostgreSQL: SiPostgresql,
+  Git: SiGit,
+  GitHub: SiGithub,
   "VS Code": SiVisualstudiocode,
-  "Vercel": SiVercel,
-  "Scaledrone": FiRadio,
+  Vercel: SiVercel,
+  Scaledrone: FiRadio,
   "OpenWeather API": FiCloud,
   "CSS Modules": FiLayers,
-  "Zod": FiShield,
-  "Vitest": FiActivity,
+  Zod: FiShield,
+  Vitest: FiActivity,
 };
 
 export function TechnologyIcon({ name, className = "" }) {
   const Icon = technologyIcons[name] || FiCode;
   return <Icon className={className} aria-hidden="true" focusable="false" />;
 }
-
-export default technologyIcons;
