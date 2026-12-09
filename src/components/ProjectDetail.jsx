@@ -202,11 +202,19 @@ function ProjectDetail({ slug }) {
     const previousTitle = document.title;
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.getAttribute("content");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const previousOgTitle = ogTitle?.getAttribute("content");
+    const previousOgDescription = ogDescription?.getAttribute("content");
     document.title = `${project.title} — Goran Škaljac`;
     description?.setAttribute("content", project.summary);
+    ogTitle?.setAttribute("content", `${project.title} — Goran Škaljac`);
+    ogDescription?.setAttribute("content", project.summary);
     return () => {
       document.title = previousTitle;
       if (description && previousDescription !== null) description.setAttribute("content", previousDescription);
+      if (ogTitle && previousOgTitle !== null) ogTitle.setAttribute("content", previousOgTitle);
+      if (ogDescription && previousOgDescription !== null) ogDescription.setAttribute("content", previousOgDescription);
     };
   }, [project]);
 
@@ -263,15 +271,24 @@ function ProjectDetail({ slug }) {
 
         <section className="project-stack" aria-label="Technology stack">
           <div className="project-stack-heading"><span className="case-study-label">Built with</span><span>{project.stack.length} technologies and tools</span></div>
-          <ul>{project.stack.map((item) => <li key={item} className="technology-chip"><TechnologyIcon name={item.replace(/ \\d+$/, "")} className="technology-chip-icon" /><span>{item}</span></li>)}</ul>
+          <ul>{project.stack.map((item) => <li key={item} className="technology-chip"><TechnologyIcon name={item.replace(/\s+\d+$/, "")} className="technology-chip-icon" /><span>{item}</span></li>)}</ul>
         </section>
 
-        <section className="case-study-section project-content-section">
+        <nav className="project-toc" aria-label="On this page">
+          <span>On this page</span>
+          <a href="#context">Context</a>
+          <a href="#system">How it works</a>
+          <a href="#decisions">Engineering decisions</a>
+          <a href="#scope">Limitations</a>
+          <a href="#reflection">Reflection</a>
+        </nav>
+
+        <section id="context" className="case-study-section project-content-section">
           <SectionHeading index="01" eyebrow="Context" title="The problem and the approach" />
           <div className="project-prose">{project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </section>
 
-        <section className="case-study-section project-content-section">
+        <section id="system" className="case-study-section project-content-section">
           <SectionHeading index="02" eyebrow="System flow" title="How it works" description="A simplified view of the user and application flow—not a claim that every step runs in one synchronous request." />
           <ol className="project-workflow">
             {project.workflow.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{index < project.workflow.length - 1 && <FiArrowRight aria-hidden="true" />}</li>)}
@@ -292,7 +309,7 @@ function ProjectDetail({ slug }) {
         )}
 
         {project.decisions && (
-          <section className="case-study-section project-content-section">
+          <section id="decisions" className="case-study-section project-content-section">
             <SectionHeading index={project.data ? "04" : "03"} eyebrow="Engineering judgement" title="Decisions and trade-offs" description="The reasoning behind the implementation matters as much as the list of technologies." />
             <div className="project-decision-list">
               {project.decisions.map((item, index) => <article key={item.title}><div className="project-decision-number">0{index + 1}</div><div><h3>{item.title}</h3><div className="project-decision-columns"><div><span>Constraint</span><p>{item.context}</p></div><div><span>Decision</span><p>{item.decision}</p></div><div><span>Trade-off / outcome</span><p>{item.result}</p></div></div></div></article>)}
@@ -308,13 +325,13 @@ function ProjectDetail({ slug }) {
         )}
 
         {project.boundaries && (
-          <section className="case-study-section project-content-section">
+          <section id="scope" className="case-study-section project-content-section">
             <SectionHeading index={project.verification ? "06" : project.data ? "05" : "04"} eyebrow="Scope and limitations" title="What this project does—and does not—claim" description="Clear boundaries make the technical story more credible." />
             <ul className="project-boundary-list">{project.boundaries.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         )}
 
-        <section className="case-study-section project-content-section project-reflection">
+        <section id="reflection" className="case-study-section project-content-section project-reflection">
           <SectionHeading index={String(5 + (project.data ? 1 : 0) + (project.verification ? 1 : 0)).padStart(2, "0")} eyebrow="Reflection" title="What I learned" />
           <p>{project.learning}</p>
         </section>
