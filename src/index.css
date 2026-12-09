@@ -980,3 +980,95 @@ button, [role="button"] { border-radius: 999px; }
   .project-screenshot-close,
   .project-screenshot-nav { transition: none; }
 }
+
+
+/* Screenshot cards: explicit specificity prevents the global pill-button rule
+   from rounding the trigger into an oval. The card owns the clipping radius. */
+.site-shell .project-screenshot-card {
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+}
+.site-shell .project-screenshot-trigger {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.project-screenshot-trigger .project-screenshot-image {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 0;
+  background: linear-gradient(145deg, #0d171f, #15232c);
+}
+.project-screenshot-trigger .project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 470px;
+  border: 1px solid rgba(167, 181, 189, .18);
+  border-radius: 12px;
+  object-fit: contain;
+  object-position: top center;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 650ms cubic-bezier(.2, .75, .25, 1), border-color 350ms ease, box-shadow 350ms ease;
+  will-change: transform;
+}
+.project-screenshot-trigger:hover .project-screenshot-image img,
+.project-screenshot-trigger:focus-visible .project-screenshot-image img {
+  transform: scale(1.035);
+  border-color: rgba(198, 243, 106, .48);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
+}
+.project-screenshot-featured .project-screenshot-trigger .project-screenshot-image {
+  padding: 16px;
+}
+.project-screenshot-trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.project-screenshot-dialog-stage img {
+  border-radius: 14px;
+}
+@media (max-width: 700px) {
+  .site-shell .project-screenshot-card { border-radius: 17px; }
+  .project-screenshot-trigger .project-screenshot-image,
+  .project-screenshot-featured .project-screenshot-trigger .project-screenshot-image {
+    padding: 8px;
+  }
+  .project-screenshot-trigger .project-screenshot-image img {
+    max-height: none;
+    border-radius: 10px;
+  }
+  .project-screenshot-trigger:hover .project-screenshot-image img,
+  .project-screenshot-trigger:focus-visible .project-screenshot-image img {
+    transform: scale(1.015);
+  }
+  .project-screenshot-zoom {
+    right: 12px;
+    bottom: 12px;
+    opacity: 1;
+    transform: none;
+  }
+  .project-screenshot-dialog-stage {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    gap: 4px;
+    padding: 8px 5px;
+  }
+  .project-screenshot-nav {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+@media (hover: none) {
+  .project-screenshot-zoom { opacity: 1; transform: none; }
+  .project-screenshot-trigger:active .project-screenshot-image img { transform: scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-screenshot-trigger .project-screenshot-image img { transition: none; }
+}
