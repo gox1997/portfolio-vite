@@ -45,7 +45,7 @@ const projects = [
 ];
 
 const Projects = () => (
-  <section id="projects" className="section bg-[var(--surface)]">
+  <section id="projects" className="section bg-[var(--paper)]">
     <div className="container-wide">
       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
