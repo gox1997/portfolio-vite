@@ -52,14 +52,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 700; }
 .text-link:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
 
+.case-study-section { padding-block: 64px; border-top: 1px solid var(--line); }
+.case-study-label { color: var(--accent); font: 500 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.case-study-heading { margin-top: 10px; color: var(--ink); font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.12 var(--display); letter-spacing: -.045em; }
+.case-study-copy { max-width: 760px; margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+.case-study-card { border: 1px solid var(--line); background: var(--surface); padding: 22px; }
+.case-study-card h3 { color: var(--ink); font-size: 14px; font-weight: 700; }
+.case-study-card p { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+
 @media (max-width: 640px) {
   .container-wide { width: min(100% - 36px, 1120px); }
   .section { padding-block: 76px; }
+  .case-study-section { padding-block: 48px; }
+  .case-study-card { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
-#skills {
-  scroll-margin-top: 120px; /* Adjust to match your sticky header height */
 }
