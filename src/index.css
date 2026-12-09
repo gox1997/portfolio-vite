@@ -60,6 +60,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-#contact {
+#skills {
   scroll-margin-top: 100px; /* Adjust to match your sticky header height */
 }
