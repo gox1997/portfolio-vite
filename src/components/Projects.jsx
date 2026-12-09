@@ -43,7 +43,7 @@ const projects = [
     description: "A compact weather application that connects a clean interface with live forecast information.",
     img: "/assets/weather-app_screenshot.png",
     techStack: ["React", "Vite", "JavaScript"],
-    liveUrl: "https://weather-app-alpha-virid-50.vercel.app/",
+    liveUrl: "https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/",
     repoUrl: "https://github.com/gox1997/weather-app",
   },
 ];
