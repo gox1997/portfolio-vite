@@ -1,14 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FiArrowLeft,
   FiArrowRight,
   FiArrowUpRight,
   FiCheck,
+  FiChevronLeft,
+  FiChevronRight,
   FiCode,
   FiGithub,
   FiLayers,
   FiLock,
   FiZap,
+  FiX,
 } from "react-icons/fi";
 import { TechnologyIcon } from "./TechnologyIcon";
 
@@ -203,6 +206,104 @@ function SectionHeading({ index, eyebrow, title, description }) {
   );
 }
 
+function ProjectScreenshotGallery({ screenshots, projectTitle }) {
+  const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeScreenshot = screenshots[activeIndex];
+
+  const openViewer = (index, event) => {
+    triggerRef.current = event.currentTarget;
+    setActiveIndex(index);
+    if (!dialogRef.current?.open) dialogRef.current?.showModal();
+  };
+
+  const closeViewer = () => {
+    if (dialogRef.current?.open) dialogRef.current.close();
+  };
+
+  const showPrevious = () => {
+    setActiveIndex((current) => (current - 1 + screenshots.length) % screenshots.length);
+  };
+
+  const showNext = () => {
+    setActiveIndex((current) => (current + 1) % screenshots.length);
+  };
+
+  const handleViewerKeyDown = (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPrevious();
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showNext();
+    }
+  };
+
+  return (
+    <>
+      <div className="project-screenshot-grid">
+        {screenshots.map((shot, index) => (
+          <figure className={`project-screenshot-card ${index === 0 ? "project-screenshot-featured" : ""}`} key={shot.title}>
+            <button
+              type="button"
+              className="project-screenshot-trigger"
+              onClick={(event) => openViewer(index, event)}
+              aria-label={`Enlarge screenshot: ${shot.title}`}
+              aria-haspopup="dialog"
+              aria-controls="project-screenshot-viewer"
+            >
+              <span className="project-screenshot-image">
+                <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+                <span className="project-screenshot-zoom" aria-hidden="true">View full size <FiArrowUpRight /></span>
+              </span>
+            </button>
+            <figcaption>
+              <span className="project-screenshot-number">0{index + 1}</span>
+              <div><strong>{shot.title}</strong><p>{shot.detail}</p></div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <dialog
+        id="project-screenshot-viewer"
+        ref={dialogRef}
+        className="project-screenshot-dialog"
+        aria-label={`${projectTitle} screenshot viewer`}
+        onKeyDown={handleViewerKeyDown}
+        onClose={() => triggerRef.current?.focus()}
+      >
+        <div className="project-screenshot-dialog-shell">
+          <header className="project-screenshot-dialog-header">
+            <div>
+              <p className="case-study-label">{projectTitle}</p>
+              <h2>{activeScreenshot.title}</h2>
+            </div>
+            <button type="button" className="project-screenshot-close" onClick={closeViewer} aria-label="Close image viewer">
+              <FiX aria-hidden="true" />
+            </button>
+          </header>
+          <div className="project-screenshot-dialog-stage">
+            <button type="button" className="project-screenshot-nav" onClick={showPrevious} aria-label="Previous screenshot">
+              <FiChevronLeft aria-hidden="true" />
+            </button>
+            <img key={activeScreenshot.src} src={activeScreenshot.src} alt={activeScreenshot.alt} />
+            <button type="button" className="project-screenshot-nav" onClick={showNext} aria-label="Next screenshot">
+              <FiChevronRight aria-hidden="true" />
+            </button>
+          </div>
+          <footer className="project-screenshot-dialog-footer">
+            <p>{activeScreenshot.detail}</p>
+            <span aria-live="polite" aria-atomic="true">{String(activeIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}</span>
+          </footer>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 function ProjectDetail({ slug }) {
   const projectIndex = projects.findIndex((item) => item.slug === slug);
   const project = projects[projectIndex];
@@ -290,14 +391,7 @@ function ProjectDetail({ slug }) {
               <div><p className="case-study-label">Product evidence</p><h2 id="project-screenshots-heading">The application, in context.</h2></div>
               <p>Real screenshots from the deployed project—not concept mockups.</p>
             </div>
-            <div className="project-screenshot-grid">
-              {project.screenshots.map((shot, index) => (
-                <figure className={`project-screenshot-card ${index === 0 ? "project-screenshot-featured" : ""}`} key={shot.title}>
-                  <div className="project-screenshot-image"><img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" /></div>
-                  <figcaption><span className="project-screenshot-number">0{index + 1}</span><div><strong>{shot.title}</strong><p>{shot.detail}</p></div></figcaption>
-                </figure>
-              ))}
-            </div>
+            <ProjectScreenshotGallery screenshots={project.screenshots} projectTitle={project.title} />
           </section>
         )}
 
