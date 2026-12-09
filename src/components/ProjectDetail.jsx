@@ -244,7 +244,7 @@ function ProjectDetail({ slug }) {
           <figure className="project-detail-visual">
             <div className="project-browser-bar" aria-hidden="true">
               <span className="project-browser-dots"><i /><i /><i /></span>
-              <span className="project-browser-address">goran-skaljac.dev / projects / {project.slug}</span>
+              <span className="project-browser-address">Project preview / {project.title}</span>
               <span className="project-browser-indicator">CASE STUDY</span>
             </div>
             <div className="project-visual-stage">
