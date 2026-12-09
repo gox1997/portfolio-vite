@@ -1,4 +1,5 @@
 import { FiArrowUpRight } from "react-icons/fi";
+import { TechnologyIcon } from "./TechnologyIcon";
 
 const groups = [
   {
@@ -40,7 +41,7 @@ const Skills = () => (
             <div>
               <p className="mb-4 text-sm leading-6 text-[var(--muted)]">{group.description}</p>
               <ul className="flex flex-wrap gap-2" aria-label={`${group.label} technologies`}>
-                {group.items.map((item) => <li key={item} className="bg-[var(--surface-raised)] px-3 py-2 text-xs font-medium text-[var(--ink)] ring-1 ring-inset ring-[var(--line)]">{item}</li>)}
+                {group.items.map((item) => <li key={item} className="technology-chip"><TechnologyIcon name={item} className="technology-chip-icon" /><span>{item}</span></li>)}
               </ul>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 {group.evidence.map((link) => (
