@@ -20,7 +20,7 @@ const ProjectItem = ({ number, category, title, description, img, techStack, liv
         </ul>
       </div>
       <div className="flex shrink-0 items-center gap-4 pt-1">
-        <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`View ${title} source code on GitHub"}><FiGithub aria-hidden="true" /> Code</a>
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`View ${title} source code on GitHub`}><FiGithub aria-hidden="true" /> Code</a>
         <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Live <FiArrowUpRight aria-hidden="true" /></a>
       </div>
     </div>
