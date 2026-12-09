@@ -1,42 +1,30 @@
-const ProjectItem = ({ img, title, description, techStack }) => {
-    return (
-        <div className="relative group cursor-pointer overflow-hidden rounded-2xl">
-            {/* Background Image with Overlay */}
-            <div className="relative h-64 overflow-hidden">
-                <img
-                    src={img}
-                    alt={title}
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            </div>
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 
-            {/* Content */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform transition-all duration-500 group-hover:translate-y-0 translate-y-2">
-                <h3 className="text-xl font-bold mb-2">{title}</h3>
-                <p className="text-white text-sm mb-4">{description}</p>
+const ProjectItem = ({ number, category, title, description, img, techStack, liveUrl, repoUrl, featured = false }) => (
+  <article className={featured ? "md:col-span-2" : ""}>
+    <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden bg-[#e8ebe4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#719b45]" aria-label={`Open live demo of ${title}`}>
+      <div className={featured ? "aspect-[16/8] sm:aspect-[16/7]" : "aspect-[16/10]"}>
+        <img src={img} alt={`${title} project preview`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
+      </div>
+      <span className="absolute left-4 top-4 bg-[var(--paper)] px-3 py-2 font-[var(--mono)] text-[10px] text-[var(--ink)]">{number} / 04</span>
+      <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center bg-[var(--forest)] text-white transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"><FiArrowUpRight size={20} aria-hidden="true" /></span>
+    </a>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                    {techStack.map((tech, index) => (
-                        <span
-                            key={index}
-                            className="px-2 py-1 bg-blue-500/20 backdrop-blur-sm rounded-full text-xs border border-blue-400/30"
-                        >
-                            {tech}
-                        </span>
-                    ))}
-                </div>
-                {/* CTA Button */}
-                <button className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg py-3 px-4 text-sm font-medium hover:bg-white/20 transition-all duration-300 transform group-hover:scale-105">
-                    View Project →
-                </button>
-            </div>
-
-            {/* Hover Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        </div>
-    );
-};
+    <div className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="max-w-[520px]">
+        <p className="eyebrow">{category}</p>
+        <h3 className="mt-2 font-[var(--display)] text-2xl font-bold tracking-[-.04em] text-[var(--ink)]">{title}</h3>
+        <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{description}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
+          {techStack.map((tech) => <li key={tech} className="border border-[var(--line)] px-2.5 py-1 font-[var(--mono)] text-[10px] text-[var(--muted)]">{tech}</li>)}
+        </ul>
+      </div>
+      <div className="flex shrink-0 items-center gap-4 pt-1">
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`View ${title} source code on GitHub"}><FiGithub aria-hidden="true" /> Code</a>
+        <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Live <FiArrowUpRight aria-hidden="true" /></a>
+      </div>
+    </div>
+  </article>
+);
 
 export default ProjectItem;
