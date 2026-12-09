@@ -14,7 +14,7 @@ import {
   SiVite,
   SiVisualstudiocode,
 } from "react-icons/si";
-import { FiCode, FiLayers, FiRadio, FiShield, FiTestTube } from "react-icons/fi";
+import { FiActivity, FiCode, FiLayers, FiRadio, FiShield } from "react-icons/fi";
 
 const technologyIcons = {
   "JavaScript": SiJavascript,
@@ -35,7 +35,7 @@ const technologyIcons = {
   "Scaledrone": FiRadio,
   "CSS Modules": FiLayers,
   "Zod": FiShield,
-  "Vitest": FiTestTube,
+  "Vitest": FiActivity,
 };
 
 export function TechnologyIcon({ name, className = "" }) {
