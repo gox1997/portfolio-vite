@@ -17,7 +17,7 @@ const Main = () => (
       <div className="max-w-[850px]">
         <p className="mb-7 inline-flex items-center gap-3 font-[var(--mono)] text-[11px] uppercase tracking-[.16em] text-white/75">
           <span className="h-px w-7 bg-[#c6f36a]" />
-          Software developer · Zagreb, Croatia
+          Web Developer · Zagreb, Croatia
         </p>
 
         <h1 className="font-[var(--display)] text-[clamp(3.2rem,8vw,7.4rem)] font-semibold leading-[.98] tracking-[-.075em] text-white">
@@ -26,7 +26,7 @@ const Main = () => (
 
         <div className="mt-5 min-h-[1.5em] font-[var(--display)] text-[clamp(1.55rem,3.3vw,2.65rem)] font-medium tracking-[-.045em] text-white">
           <TypeAnimation
-            sequence={["Software Developer", 2000, "Tech enthusiast", 2000, "Coder", 2000]}
+            sequence={["Web Developer", 2000, "Tech enthusiast", 2000, "Coder", 2000]}
             wrapper="span"
             speed={50}
             repeat={Infinity}
