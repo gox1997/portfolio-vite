@@ -40,7 +40,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .site-shell { overflow: clip; background: var(--paper); }
 .container-wide { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .section { padding-block: 112px; }
-.section[id] { scroll-margin-top: 300px; }
 .section-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font: 500 11px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
 .section-kicker::before { content: ''; width: 22px; height: 1px; background: var(--accent); }
 .section-title { margin: 18px 0 0; color: var(--ink); font: 700 clamp(2.2rem, 5vw, 4rem)/1.04 var(--display); letter-spacing: -.055em; }
