@@ -509,3 +509,56 @@ button, [role="button"] { border-radius: 999px; }
 @media (max-width: 700px) {
   .site-shell header.fixed nav > div a { padding-block: 10px; }
 }
+
+
+/* Editorial cards for the remaining long-form sections */
+.site-shell #background > .container-wide > div:last-child {
+  border-top: 0;
+}
+.site-shell #background article {
+  margin-bottom: 12px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.site-shell #background article:hover {
+  transform: translateX(3px);
+  border-color: rgba(198, 243, 106, .42);
+}
+.site-shell #skills > .container-wide > div:last-child {
+  border-top: 0;
+}
+.site-shell #skills article {
+  margin-bottom: 12px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+.site-shell #skills article > div:first-child > span {
+  display: inline-flex;
+  min-width: 28px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+.site-shell #skills article li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.site-shell #contact > .container-wide > a {
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(198, 243, 106, .12);
+}
+.site-shell #contact > .container-wide > a:hover {
+  box-shadow: 0 16px 38px rgba(198, 243, 106, .2);
+}
+@media (max-width: 640px) {
+  .site-shell #background article,
+  .site-shell #skills article { padding: 18px; }
+}
