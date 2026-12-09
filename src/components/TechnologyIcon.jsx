@@ -12,7 +12,6 @@ import {
   SiTypescript,
   SiVercel,
   SiVite,
-  SiVisualstudiocode,
 } from "react-icons/si";
 import { FiActivity, FiCloud, FiCode, FiLayers, FiRadio, FiShield } from "react-icons/fi";
 
@@ -20,7 +19,7 @@ const technologyIcons = {
   JavaScript: SiJavascript,
   React: SiReact,
   HTML5: SiHtml5,
-  "CSS3": SiCss3,
+  CSS3: SiCss3,
   "Tailwind CSS": SiTailwindcss,
   Vite: SiVite,
   "Next.js": SiNextdotjs,
@@ -30,7 +29,7 @@ const technologyIcons = {
   PostgreSQL: SiPostgresql,
   Git: SiGit,
   GitHub: SiGithub,
-  "VS Code": SiVisualstudiocode,
+  "VS Code": FiCode,
   Vercel: SiVercel,
   Scaledrone: FiRadio,
   "OpenWeather API": FiCloud,
