@@ -131,7 +131,7 @@ const projects = [
       { title: "Model checkout as explicit steps", context: "Shipping, payment and review collect different information and should not overwhelm one long form.", decision: "Split the checkout into three steps with step-specific validation and a final review.", result: "The interaction is easier to follow, and users can move through the flow in a defined order." }
     ],
     boundaries: [
-      "The checkout is a simulation. It does not connect to a payment processor, tokenise card details or create a real order with a backend.",
+      "The checkout is a simulation. It does not connect to a payment processor, tokenise card details or create a real order with a backend. The current demo serialises the checkout form object into its local order record, so card-like fields can be present in browser storage. Never enter real payment details; a production implementation must remove those fields from persistence and use a PCI-compliant payment provider.",
       "Order history is stored in the current browser's localStorage; it is not shared across devices or accounts.",
       "The payment form is for demonstrating interface flow only. Users should never enter real payment-card information."
     ],
@@ -307,7 +307,7 @@ function ProjectDetail({ slug }) {
         )}
 
         <section className="case-study-section project-content-section project-reflection">
-          <SectionHeading index="07" eyebrow="Reflection" title="What I learned" />
+          <SectionHeading index={String(5 + (project.data ? 1 : 0) + (project.verification ? 1 : 0)).padStart(2, "0")} eyebrow="Reflection" title="What I learned" />
           <p>{project.learning}</p>
         </section>
 
