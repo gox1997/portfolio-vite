@@ -3,17 +3,19 @@ import ProjectItem from "./ProjectItem";
 const projects = [
   {
     number: "01",
-    category: "Full-stack application",
+    slug: "property-booking-manager",
+    category: "Featured / Full-stack application",
     title: "Property Booking Manager",
-    description: "A full-stack property-management application built with Next.js, TypeScript and Supabase, focused on authentication, structured data, and a clear workflow for managing property information.",
+    description: "A full-stack property-management application built with Next.js, TypeScript and Supabase. It brings property, guest and booking workflows together with authenticated access and database-enforced booking integrity.",
     img: "/assets/promanage.png",
-    techStack: ["Next.js", "TypeScript", "Supabase"],
+    techStack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     liveUrl: "https://property-booking-manager.vercel.app/",
     repoUrl: "https://github.com/gox1997/property-booking-manager",
     featured: true,
   },
   {
     number: "02",
+    slug: "chat-application",
     category: "Real-time web application",
     title: "Chat Application",
     description: "A browser-based messaging project exploring real-time communication and a responsive chat interface with Scaledrone.",
@@ -24,6 +26,7 @@ const projects = [
   },
   {
     number: "03",
+    slug: "e-commerce-interface",
     category: "Frontend application",
     title: "E-commerce Interface",
     description: "A responsive storefront concept focused on product discovery, clear page structure and core shopping interactions.",
@@ -34,6 +37,7 @@ const projects = [
   },
   {
     number: "04",
+    slug: "weather-dashboard",
     category: "API-driven application",
     title: "Weather Dashboard",
     description: "A compact weather application that connects a clean interface with live forecast information.",
@@ -52,7 +56,7 @@ const Projects = () => (
           <span className="section-kicker">Selected work / 2024—2026</span>
           <h2 className="section-title">A few things I&apos;ve built.</h2>
         </div>
-        <p className="section-copy max-w-[390px] md:pb-1">A selection of personal projects where I put modern web technologies into practice and learn by building.</p>
+        <p className="section-copy max-w-[390px] md:pb-1">Personal projects that put modern web technologies into practice. Open a project to explore its scope, implementation and technical decisions.</p>
       </div>
 
       <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2">
