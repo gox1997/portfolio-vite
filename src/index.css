@@ -29,7 +29,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; }
+.section[id] { scroll-margin-top: 300px; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 body, button, input, textarea { font-family: 'DM Sans', sans-serif; }
 a { color: inherit; text-decoration: none; }
