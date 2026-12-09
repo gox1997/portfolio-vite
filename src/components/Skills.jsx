@@ -1,110 +1,33 @@
-import { TiHtml5 } from "react-icons/ti";
-import {
-    SiCss3,
-    SiJavascript,
-    SiReact,
-    SiTailwindcss,
-    SiGit,
-    SiGithub,
-    SiVite,
-} from "react-icons/si";
+const groups = [
+  { label: "Frontend", items: ["JavaScript", "React", "Next.js", "HTML5", "CSS3", "Tailwind CSS"] },
+  { label: "Backend & data", items: ["Supabase", "PostgreSQL", "REST APIs", "Authentication"] },
+  { label: "Tools & workflow", items: ["TypeScript", "Git", "GitHub", "Vite", "VS Code"] },
+];
 
-const Skills = () => {
-    const skills = [
-        {
-            name: "HTML5",
-            icon: <TiHtml5 size={50} />,
-            color: "text-orange-500",
-        },
-        { name: "CSS3", icon: <SiCss3 size={50} />, color: "text-blue-500" },
-        {
-            name: "JavaScript",
-            icon: <SiJavascript size={50} />,
-            color: "text-yellow-400",
-        },
-        { name: "React", icon: <SiReact size={50} />, color: "text-blue-400" },
-        {
-            name: "Tailwind CSS",
-            icon: <SiTailwindcss size={50} />,
-            color: "text-teal-400",
-        },
-        { name: "Git", icon: <SiGit size={50} />, color: "text-orange-600" },
-        {
-            name: "GitHub",
-            icon: <SiGithub size={50} />,
-            color: "text-gray-800",
-        },
-        { name: "Vite", icon: <SiVite size={50} />, color: "text-purple-500" },
-    ];
+const Skills = () => (
+  <section id="skills" className="section bg-[var(--paper)]">
+    <div className="container-wide grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+      <div>
+        <span className="section-kicker">Tools of the trade</span>
+        <h2 className="section-title">A practical, growing toolkit.</h2>
+        <p className="section-copy mt-6">The technologies I use across my projects. I focus on understanding the fundamentals behind the tools, not just listing frameworks.</p>
+      </div>
 
-    return (
-        <div id="skills">
-            <div className="bg-white flex flex-col items-center mx-auto px-4 py-16 mb-16 min-h-screen">
-                <h1 className="text-4xl font-bold text-center text-[#001b5e] mb-8 mt-4">
-                    My Skills
-                </h1>
-
-                <p className="max-w-2xl text-center text-lg text-gray-600 mb-12">
-                    I am a Software Developer with a strong foundation in HTML,
-                    CSS, JavaScript and React.js. I&apos;ve built several
-                    personal projects and I&apos;m proficient in modern
-                    development tools and version control.
-                </p>
-
-                {/* Skills Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl">
-                    {skills.map((skill, index) => (
-                        <div
-                            key={index}
-                            className="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-white hover:shadow-md transition-all duration-300 group"
-                        >
-                            <div
-                                className={`mb-3 ${skill.color} group-hover:scale-110 transition-transform`}
-                            >
-                                {skill.icon}
-                            </div>
-                            <h3 className="font-semibold text-gray-800 text-center">
-                                {skill.name}
-                            </h3>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Progress Section */}
-                <div className="mt-16 max-w-2xl w-full">
-                    <h3 className="text-2xl font-bold text-center text-[#001b5e] mb-8">
-                        Technical Proficiency
-                    </h3>
-                    <div className="space-y-4">
-                        {[
-                            { skill: "HTML/CSS", level: 90 },
-                            { skill: "JavaScript", level: 80 },
-                            { skill: "React", level: 75 },
-                            { skill: "Tailwind CSS", level: 85 },
-                            { skill: "Git/GitHub", level: 90 },
-                        ].map((item, index) => (
-                            <div key={index} className="space-y-2">
-                                <div className="flex justify-between">
-                                    <span className="font-medium text-gray-700">
-                                        {item.skill}
-                                    </span>
-                                    <span className="text-sm text-gray-500">
-                                        {item.level}%
-                                    </span>
-                                </div>
-                                <div className="w-full bg-gray-200 rounded-full h-2">
-                                    <div
-                                        className="bg-blue-500 h-2 rounded-full transition-all duration-1000 ease-out"
-                                        style={{ width: `${item.level}%` }}
-                                    ></div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+      <div className="border-t border-[var(--line)]">
+        {groups.map((group, index) => (
+          <div key={group.label} className="grid gap-4 border-b border-[var(--line)] py-7 sm:grid-cols-[150px_1fr]">
+            <div className="flex items-start gap-3">
+              <span className="font-[var(--mono)] text-[10px] text-[#82966f]">0{index + 1}</span>
+              <h3 className="text-sm font-semibold text-[var(--ink)]">{group.label}</h3>
             </div>
-        </div>
-    );
-};
+            <ul className="flex flex-wrap gap-2">
+              {group.items.map((item) => <li key={item} className="bg-white px-3 py-2 text-xs font-medium text-[var(--muted)] ring-1 ring-inset ring-[var(--line)]">{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Skills;
