@@ -1,171 +1,328 @@
-import { FiArrowLeft, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { useEffect } from "react";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCheck,
+  FiCode,
+  FiGithub,
+  FiLayers,
+  FiLock,
+  FiZap,
+} from "react-icons/fi";
 
-const projects = {
-  "property-booking-manager": {
+const projects = [
+  {
+    slug: "property-booking-manager",
     number: "01",
-    type: "Featured full-stack case study",
+    category: "Featured case study / Full-stack",
     title: "Property Booking Manager",
-    summary: "A property-management application for managing accommodation properties, guest records and bookings from one dashboard.",
+    headline: "A booking workflow where the database—not just the interface—protects the data.",
+    summary: "A property-management application for accommodation operators to organise properties, guest records and reservations in one authenticated workspace.",
     image: "/assets/promanage.png",
+    imageAlt: "Property Booking Manager application dashboard",
     live: "https://property-booking-manager.vercel.app/",
     repo: "https://github.com/gox1997/property-booking-manager",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase Auth", "PostgreSQL", "Zod", "Vitest"],
-    overview: "The project brings three related parts of a small property-management workflow into one application: properties, guests and bookings. The challenge is not simply displaying records; the data relationships, user access and booking dates must remain consistent as records are created and changed.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase Auth", "PostgreSQL", "Zod", "Vitest", "Tailwind CSS 4"],
+    role: "Product design and implementation",
+    scope: "Authenticated full-stack application",
+    platform: "Web application",
+    overview: [
+      "Property management involves several connected records. A reservation belongs to a property and a guest; its dates must be valid; its owner must be allowed to see and change it; and two active reservations must not occupy the same property at overlapping times.",
+      "I built this project around those relationships rather than treating it as a set of disconnected CRUD screens. The dashboard brings property records, a guest directory and booking management into one workflow, while the server and database enforce the rules that keep the records consistent."
+    ],
+    workflow: ["Authenticate the user", "Load owner-scoped records", "Validate the requested change", "Enforce database constraints", "Refresh the manager view"],
     architecture: [
-      ["Application layer", "Next.js App Router with Server Components for data loading and Server Actions for mutations."],
-      ["Identity and sessions", "Supabase Auth with email/password and Google OAuth. The SSR cookie flow is refreshed through the Next.js proxy and the OAuth callback exchanges the PKCE authorization code."],
-      ["Validation and authorization", "Zod validates action inputs; protected Server Actions verify the current user; PostgreSQL RLS applies owner-level access rules."],
-      ["Relational data", "PostgreSQL stores properties, guests and bookings. Composite foreign keys keep related records within the same user account."]
+      { icon: "layers", title: "Presentation and routing", body: "Next.js App Router renders the manager experience. Server Components load data for the current user, while the application shell provides the dashboard navigation and responsive workspace." },
+      { icon: "code", title: "Mutation boundary", body: "Server Actions handle property, guest and booking changes. Inputs are parsed with Zod before the action obtains an authenticated Supabase client and performs a database operation." },
+      { icon: "lock", title: "Identity and access", body: "Supabase Auth handles email/password and Google OAuth. The SSR cookie flow is refreshed through the Next.js proxy; the OAuth callback exchanges the PKCE code. Protected actions verify the user, and PostgreSQL RLS applies owner-level access rules." },
+      { icon: "zap", title: "Data integrity", body: "PostgreSQL stores the relational records and enforces ownership relationships, valid values and booking-date exclusion. Critical invariants remain protected even if a request bypasses the intended UI flow." }
     ],
-    data: "The database is modelled around properties, guests and bookings. A booking references both a property and a guest, while composite foreign keys include user_id to prevent a booking from connecting to another user's records. Owner-scoped indexes support common lookups, CHECK constraints protect basic data invariants, and timestamp triggers maintain updated_at.",
+    data: [
+      { name: "Properties", detail: "Accommodation records, including name, address, short code, nightly rate and guest capacity." },
+      { name: "Guests", detail: "Guest directory entries with contact information and optional nationality or document details." },
+      { name: "Bookings", detail: "Reservations connecting a property and guest, with check-in/check-out dates, status, total price and optional notes." }
+    ],
     decisions: [
-      ["RLS is not replaced by UI checks", "The interface can guide the user, but access control belongs at the data boundary. RLS policies scope reads and writes to auth.uid(), while protected server actions independently verify the signed-in user."],
-      ["The database is the final booking guard", "The application performs an overlap lookup first so it can return a clear message in the common case. That check alone has a race condition: two concurrent requests could both pass it. A PostgreSQL exclusion constraint on the property and half-open date range [check_in, check_out) is the authoritative protection."],
-      ["Cancelled bookings release dates", "The exclusion constraint applies only to bookings whose status is not cancelled. Restoring a cancelled booking is checked again, and the same database constraint remains the final guard."],
-      ["Calculate totals on the server", "The booking total is derived from the property's nightly rate and the number of nights, rather than trusting a price supplied by the browser."]
+      { title: "RLS is the data-access boundary", context: "Hiding records in the interface is not authorization. A user could still attempt a direct request.", decision: "Enable Row-Level Security on the application tables and scope policies to auth.uid() = user_id. Server Actions also verify the signed-in user before mutations.", result: "Ownership is enforced by PostgreSQL rather than depending on the browser to behave correctly." },
+      { title: "The database closes the double-booking race", context: "An availability query followed by an insert is a check-then-insert sequence. Two concurrent requests could both see an available date range.", decision: "Keep an early overlap query for a clear user-facing error, but use a PostgreSQL GiST exclusion constraint over property_id and daterange(check_in, check_out, '[)') as the authoritative guard.", result: "The database rejects overlapping active reservations, including concurrent attempts. Cancelled bookings are excluded, so cancelling releases the dates." },
+      { title: "Bookings reference records owned by the same user", context: "A valid property ID and a valid guest ID are not sufficient if they belong to different accounts.", decision: "Use composite foreign keys that include user_id when a booking references its property and guest.", result: "The relational model prevents cross-owner associations in addition to the RLS policies." },
+      { title: "The server calculates the booking total", context: "A browser-submitted price can be changed before the request reaches the server.", decision: "Read the property's nightly rate and calculate the total from the validated dates on the server.", result: "The persisted total is derived from trusted application data, not a client-provided amount." }
     ],
-    verification: "The repository includes Vitest unit tests for date-overlap, monthly-revenue and safe-redirect helpers. Its GitHub Actions workflow is configured to run linting, TypeScript checks, unit tests and a production build. These are automated project checks—not a claim of independent security certification or production-scale testing.",
-    learning: "This project made the boundary between interface behaviour and system guarantees much clearer to me. A client-side check improves feedback, but it cannot guarantee correctness under concurrent requests. Likewise, hiding another user's data in the UI is not authorization: the database must enforce ownership. Designing the data model, server actions and RLS policies together is what makes the workflow coherent."
+    verification: [
+      "Vitest unit tests cover date-overlap, monthly-revenue and safe-redirect helpers.",
+      "The GitHub Actions workflow runs linting, TypeScript checks, unit tests and a production build.",
+      "The repository documents the schema, RLS policies and booking exclusion constraint."
+    ],
+    boundaries: [
+      "This is an independently developed portfolio project, not a commercially operated property-management service.",
+      "The checked-in migrations define the access policies, but that is not the same as an independent penetration test or security certification.",
+      "A production launch would require a dedicated cross-account security test plan, operational monitoring, backup/recovery procedures and further product validation."
+    ],
+    learning: "The most important lesson was to separate helpful interface feedback from guarantees the system must uphold. A preliminary availability query makes the interaction clearer, but only the database constraint can close the concurrency gap. The same principle applies to authorization: UI state can improve the experience, but RLS and server-side identity checks must enforce access.",
   },
-  "chat-application": {
+  {
+    slug: "chat-application",
     number: "02",
-    type: "Real-time web application",
+    category: "Project breakdown / Real-time interaction",
     title: "Chat Application",
-    summary: "A browser-based messaging project built to explore real-time communication and a responsive chat interface.",
+    headline: "A small real-time messaging experience built around live room events.",
+    summary: "A browser-based chat application where visitors join a shared room, receive a generated identity and exchange messages through Scaledrone.",
     image: "/assets/scaledrone.png",
+    imageAlt: "Scaledrone chat application interface",
     live: "https://chat-app-scaledrone-six.vercel.app/",
     repo: "https://github.com/gox1997/chat-app-scaledrone",
-    stack: ["Next.js", "React", "Tailwind CSS", "Scaledrone"],
-    overview: "The project focuses on a simple browser-based chat experience. Its purpose was to move beyond static page rendering and explore how a web interface connects to a real-time messaging service.",
-    focus: [
-      ["Real-time interaction", "Connect a browser interface to Scaledrone for message exchange."],
-      ["Interface clarity", "Keep the conversation view and message composition flow straightforward."],
-      ["Responsive presentation", "Make the chat interface usable across common screen sizes."]
+    stack: ["Next.js 14", "React 18", "Scaledrone", "CSS Modules"],
+    role: "Independent frontend implementation",
+    scope: "Real-time browser prototype",
+    platform: "Next.js Pages Router",
+    overview: [
+      "A chat interface is a useful way to explore a different kind of frontend state: messages and room membership can change at any moment, without the current user navigating or refreshing the page.",
+      "This project connects a Next.js page to Scaledrone. Each visitor receives a generated display name and colour, subscribes to a shared observable room, sees the current member list and publishes messages that are delivered to connected clients."
     ],
-    learning: "This project introduced me to the difference between rendering data already available to a page and handling information that can arrive asynchronously while the user is interacting with it."
+    workflow: ["Create a visitor identity", "Connect to Scaledrone", "Subscribe to the shared room", "Receive messages and member events", "Publish a message"],
+    architecture: [
+      { icon: "layers", title: "Next.js page", body: "The Pages Router serves the chat screen. React state holds the current visitor, visible messages and active room members." },
+      { icon: "zap", title: "Realtime transport", body: "The browser loads the Scaledrone client, connects to the configured channel and subscribes to the observable-room room. Incoming message and membership events update the interface." },
+      { icon: "code", title: "Message composition", body: "A controlled input captures the message text. Submitting publishes it to the room, after which the same realtime subscription delivers it to connected clients." },
+      { icon: "layers", title: "Live room presence", body: "Member events populate the participant list. Each visitor's generated username and colour are shared as client data and used to distinguish messages." }
+    ],
+    decisions: [
+      { title: "Use refs for the latest event state", context: "Realtime callbacks can outlive the render in which they were registered. Reading state captured by an old closure risks building updates from stale arrays.", decision: "Keep refs synchronised with the latest messages, members and current visitor, then read those refs inside Scaledrone event handlers.", result: "Incoming events can append to the current state rather than relying on an outdated render snapshot." },
+      { title: "Keep identity lightweight for the prototype", context: "The goal was to explore live messaging rather than build a full account system.", decision: "Generate an adjective/noun username and a colour for each browser visitor.", result: "Visitors can join and distinguish one another without a registration flow. The trade-off is that identities are temporary and not verified." },
+      { title: "Use a shared observable room", context: "A minimal chat experience needs a common destination for message publication and subscription.", decision: "Use one Scaledrone room name for all connected visitors in this prototype.", result: "Multiple browser tabs can exchange messages through the same room, but there are no private conversations or room-level access controls." }
+    ],
+    boundaries: [
+      "Messages are delivered through the realtime room; the project does not implement a durable message database or conversation history.",
+      "There is no account authentication, verified identity, moderation workflow, message reporting or private-room permission model.",
+      "The shared room is a learning prototype, not a production-ready communications platform."
+    ],
+    learning: "This project helped me understand event-driven UI updates and the difference between state changes initiated by the current user and events arriving from an external realtime service. It also made the limits of a prototype explicit: live delivery is only one part of a production chat system; persistence, identity, abuse prevention and access control are separate engineering concerns."
   },
-  "e-commerce-interface": {
+  {
+    slug: "e-commerce-interface",
     number: "03",
-    type: "Frontend application",
+    category: "Project breakdown / Frontend application",
     title: "E-commerce Interface",
-    summary: "A responsive storefront with product discovery, filtering, cart and favourites, and a multi-step checkout flow.",
+    headline: "A storefront prototype that connects product discovery to a complete client-side shopping flow.",
+    summary: "A responsive React storefront with catalogue search and filtering, favourites, cart management, multi-step checkout and local order history.",
     image: "/assets/shop-screenshot.png",
+    imageAlt: "E-commerce storefront project screenshot",
     live: "https://ecommerce-app-virid-two.vercel.app/",
     repo: "https://github.com/gox1997/ecommerce-app",
-    stack: ["React", "Vite", "React Router", "Tailwind CSS", "Context API", "localStorage"],
-    overview: "The goal was to build a storefront that covers more than a product grid: users can discover products, narrow results, save favourites, manage a cart and move through a multi-step checkout experience.",
-    focus: [
-      ["Product discovery", "Search, category filters, price range and sorting help users narrow the catalogue."],
-      ["Shared application state", "React Context coordinates cart and favourites state across the interface."],
-      ["Persistence", "Cart and favourites are saved in localStorage so they remain available after a refresh."],
-      ["Checkout flow", "A multi-step shipping, payment and review sequence includes form validation and an order confirmation/history experience."]
+    stack: ["React 19", "Vite", "React Router", "Tailwind CSS", "Context API", "localStorage"],
+    role: "Independent frontend implementation",
+    scope: "Multi-route shopping experience",
+    platform: "Single-page application",
+    overview: [
+      "The goal was to build a storefront that feels like a connected shopping journey rather than a static product gallery. A visitor can browse a catalogue, search and filter products, open product details, save favourites, update a cart and move through a multi-step checkout interface.",
+      "The project is intentionally frontend-focused. Product data is local to the application, and cart, favourites and order history are persisted in the browser rather than sent to a commerce backend."
+    ],
+    workflow: ["Discover products", "Filter and inspect an item", "Save favourites or add to cart", "Complete checkout steps", "Review the local order history"],
+    architecture: [
+      { icon: "layers", title: "Route-based application", body: "React Router maps the storefront, cart, product details, checkout, order-success and order-history screens. Page components are lazy-loaded inside a shared Suspense boundary." },
+      { icon: "code", title: "Shared shopping state", body: "A Cart Context exposes cart and favourites state plus actions such as add, remove, update quantity and toggle favourite. Components consume the same state through a useCart hook." },
+      { icon: "zap", title: "Persisted browser state", body: "Effects synchronise cart and favourites to localStorage. The order flow also writes completed demo orders to localStorage so the history page can display them after navigation or refresh." },
+      { icon: "layers", title: "Reusable interface components", body: "Product cards, filters, search, buttons, loading states and notifications are separated into components to keep page-level code focused on composition." }
     ],
     decisions: [
-      ["Keep shared state in one place", "The cart and favourites are cross-page concerns, so Context provides a common state layer instead of duplicating state in individual screens."],
-      ["Persist browser-owned state locally", "For this frontend project, localStorage keeps cart and favourites between visits without introducing a backend dependency. This is a deliberate scope boundary, not server-side order persistence."]
+      { title: "Centralise state that spans routes", context: "Cart and favourites are needed by multiple screens, including the navbar, product catalogue and cart page.", decision: "Use a Context provider with stable callbacks and a memoised provider value.", result: "The shopping state has one shared source of truth instead of being duplicated across routes." },
+      { title: "Persist the demo experience in the browser", context: "The project is a frontend portfolio build and does not have a commerce backend.", decision: "Store cart, favourites and order history in localStorage.", result: "The demo survives refreshes without a server, while the boundary remains clear: this is browser persistence, not account-synchronised or server-backed commerce data." },
+      { title: "Model checkout as explicit steps", context: "Shipping, payment and review collect different information and should not overwhelm one long form.", decision: "Split the checkout into three steps with step-specific validation and a final review.", result: "The interaction is easier to follow, and users can move through the flow in a defined order." }
     ],
-    learning: "The project helped me think about state that spans multiple routes, persistence boundaries and how a sequence of small interactions becomes an end-to-end shopping flow."
+    boundaries: [
+      "The checkout is a simulation. It does not connect to a payment processor, tokenise card details or create a real order with a backend.",
+      "Order history is stored in the current browser's localStorage; it is not shared across devices or accounts.",
+      "The payment form is for demonstrating interface flow only. Users should never enter real payment-card information."
+    ],
+    learning: "This project strengthened my understanding of shared state across routes, persistence and multi-step interaction design. It also reinforced the importance of describing a feature by its real system boundary: a convincing checkout interface is not the same thing as a secure payment integration or a production commerce backend."
   },
-  "weather-dashboard": {
+  {
+    slug: "weather-dashboard",
     number: "04",
-    type: "API-driven application",
+    category: "Project breakdown / API integration",
     title: "Weather Dashboard",
-    summary: "A weather application for city search, current conditions and a five-day forecast.",
+    headline: "An API-driven dashboard that turns a city search into current conditions and a forecast.",
+    summary: "A React weather application with city lookup, current weather details, a five-day forecast and quick access to recent searches.",
     image: "/assets/weather-app_screenshot.png",
+    imageAlt: "Weather dashboard project screenshot",
     live: "https://weather-app-alpha-virid-50.vercel.app/",
     repo: "https://github.com/gox1997/weather-app",
-    stack: ["React", "Vite", "JavaScript", "Tailwind CSS", "OpenWeather API"],
-    overview: "The application lets a user search for a city and view current weather details alongside a five-day forecast. It also keeps a short list of recent city searches for quick retrieval.",
-    focus: [
-      ["API-driven data", "Retrieve current conditions and forecast information from the OpenWeather API."],
-      ["Efficient requests", "The project uses Promise.all to request related weather data in parallel."],
-      ["Recent searches", "Keep the five most recent city searches in local browser storage."],
-      ["Accessible interface", "Use semantic HTML and ARIA labels in the search and information interface."]
+    stack: ["React 19", "Vite", "JavaScript", "Tailwind CSS", "OpenWeather API"],
+    role: "Independent frontend implementation",
+    scope: "External API integration",
+    platform: "Single-page application",
+    overview: [
+      "Weather data is useful only when the interface makes it quick to retrieve and easy to scan. This application lets a visitor search for a city and view current conditions alongside a five-day forecast.",
+      "The interface also keeps the five most recent searches in local browser storage, so a visitor can return to a previously searched city without typing it again."
+    ],
+    workflow: ["Enter a city", "Request current conditions and forecast", "Handle loading or error state", "Display weather information", "Save the city to recent searches"],
+    architecture: [
+      { icon: "layers", title: "React component composition", body: "The main App component coordinates search state, weather data, loading and errors, then composes focused components for the header, search, current conditions, forecast and recent searches." },
+      { icon: "zap", title: "Parallel API requests", body: "The search function requests current weather and forecast data with Promise.all, allowing both endpoints to be fetched concurrently." },
+      { icon: "code", title: "Explicit request states", body: "A search clears stale weather data, enters a loading state, handles API errors and then renders the new response. The interface distinguishes loading, error, recent-search and successful-result states." },
+      { icon: "layers", title: "Recent-search persistence", body: "The last five city names are stored in localStorage, de-duplicated case-insensitively and presented as quick-search buttons." }
     ],
     decisions: [
-      ["Keep API credentials out of source control", "The API key is supplied through a Vite environment variable rather than being committed as a literal in the application source."]
+      { title: "Fetch related data concurrently", context: "The current conditions and forecast are separate API resources but are both needed for the result view.", decision: "Use Promise.all to start both requests together rather than waiting for one request to finish before starting the next.", result: "The two network operations can progress concurrently, reducing avoidable serial waiting." },
+      { title: "Keep search history small and useful", context: "A long history would add clutter without improving the common repeat-search task.", decision: "Keep only the five most recent city names and move a repeated city to the top.", result: "Recent searches remain compact and predictable." },
+      { title: "Separate request feedback from result presentation", context: "A search can be loading, fail, or return valid weather data.", decision: "Track loading and error state separately from the weather and forecast payloads.", result: "The UI can present clear feedback instead of leaving stale results visible during a new request." }
     ],
-    learning: "This project gave me practical experience connecting a React interface to an external API, coordinating multiple asynchronous requests and presenting changing data in a compact, responsive layout."
+    boundaries: [
+      "The app is a client-side project that calls the OpenWeather API directly from the browser.",
+      "A Vite environment variable keeps the API key out of the Git repository, but Vite client-side variables are included in the browser bundle and are not secrets. A production deployment should use provider-side key restrictions or a server-side proxy if the credential must remain private.",
+      "The forecast view selects one available forecast entry per local calendar date; it is a compact summary rather than a calculated daily high/low aggregation."
+    ],
+    learning: "This project gave me hands-on experience coordinating asynchronous API calls, handling request lifecycle states and keeping a small amount of user convenience data between visits. It also taught me to distinguish configuration hygiene from actual secret management in browser-delivered applications."
   }
-};
+];
 
-const ProjectDetail = ({ slug }) => {
-  const project = projects[slug];
+const iconMap = { layers: FiLayers, code: FiCode, lock: FiLock, zap: FiZap };
+
+function SectionHeading({ index, eyebrow, title, description }) {
+  return (
+    <div className="case-study-section-heading">
+      <span className="case-study-index">{index}</span>
+      <div>
+        <p className="case-study-label">{eyebrow}</p>
+        <h2>{title}</h2>
+        {description && <p className="case-study-section-intro">{description}</p>}
+      </div>
+    </div>
+  );
+}
+
+function ProjectDetail({ slug }) {
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const project = projects[projectIndex];
+
+  useEffect(() => {
+    if (!project) return undefined;
+    const previousTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const previousDescription = description?.getAttribute("content");
+    document.title = `${project.title} — Goran Škaljac`;
+    description?.setAttribute("content", project.summary);
+    return () => {
+      document.title = previousTitle;
+      if (description && previousDescription !== null) description.setAttribute("content", previousDescription);
+    };
+  }, [project]);
 
   if (!project) {
     return (
       <main className="container-wide min-h-[70vh] py-32">
-        <p className="case-study-label">Project not found</p>
-        <h1 className="mt-4 font-[var(--display)] text-4xl font-bold text-[var(--ink)]">This project page doesn&apos;t exist.</h1>
-        <a href="/#projects" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)]"><FiArrowLeft /> Back to projects</a>
+        <p className="case-study-label">404 / Project not found</p>
+        <h1 className="mt-4 max-w-2xl font-[var(--display)] text-4xl font-bold text-[var(--ink)]">This case study doesn&apos;t exist.</h1>
+        <a href="/#projects" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)]"><FiArrowLeft /> Back to selected work</a>
       </main>
     );
   }
 
-  const sections = [
-    { title: "What I built", copy: project.overview },
-    project.architecture && { title: "Architecture and request flow", cards: project.architecture },
-    project.data && { title: "Data model and integrity", copy: project.data },
-    project.focus && { title: "Implementation focus", cards: project.focus },
-    project.decisions && { title: "Engineering decisions and trade-offs", cards: project.decisions },
-    project.verification && { title: "Testing and verification", copy: project.verification },
-    { title: "What I learned", copy: project.learning }
-  ].filter(Boolean);
+  const previous = projects[(projectIndex + projects.length - 1) % projects.length];
+  const next = projects[(projectIndex + 1) % projects.length];
 
   return (
-    <main className="pb-20 pt-24">
+    <main className="project-detail-page">
       <div className="container-wide">
-        <a href="/#projects" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--accent)]"><FiArrowLeft /> All projects</a>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
-          <div>
-            <p className="case-study-label">{project.number} / {project.type}</p>
-            <h1 className="mt-5 max-w-3xl font-[var(--display)] text-[clamp(2.8rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-[-.065em] text-[var(--ink)]">{project.title}<span className="text-[var(--accent)]">.</span></h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">{project.summary}</p>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {project.stack.map((item) => <li key={item} className="border border-[var(--line)] bg-[var(--surface)] px-3 py-2 font-[var(--mono)] text-[10px] text-[var(--muted)]">{item}</li>)}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-5">
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="button-primary">Open live project <FiArrowUpRight /></a>
-              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="button-secondary"><FiGithub /> Source code</a>
+        <div className="project-detail-topline">
+          <a href="/#projects" className="project-back-link"><FiArrowLeft aria-hidden="true" /> Back to selected work</a>
+          <span className="project-detail-counter">{project.number} / 04</span>
+        </div>
+
+        <header className="project-detail-hero">
+          <div className="project-detail-copy">
+            <p className="case-study-label">{project.category}</p>
+            <h1>{project.title}<span>.</span></h1>
+            <p className="project-detail-headline">{project.headline}</p>
+            <p className="project-detail-summary">{project.summary}</p>
+            <div className="project-detail-actions">
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="button-primary">View live project <FiArrowUpRight aria-hidden="true" /></a>
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="button-secondary"><FiGithub aria-hidden="true" /> View source</a>
             </div>
           </div>
-          <div className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
-            <img src={project.image} alt={`${project.title} interface screenshot`} className="h-full max-h-[420px] w-full object-cover object-top" />
-          </div>
-        </div>
-      </div>
+          <figure className="project-detail-visual">
+            <img src={project.image} alt={project.imageAlt} />
+            <figcaption><span>Project interface</span><span>Independent development</span></figcaption>
+          </figure>
+        </header>
 
-      <div className="container-wide mt-16">
-        {sections.map((section, index) => (
-          <section key={section.title} className="case-study-section">
-            <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-16">
-              <div>
-                <p className="case-study-label">0{index + 1} / Case study</p>
-                <h2 className="case-study-heading">{section.title}</h2>
-              </div>
-              <div>
-                {section.copy && <p className="case-study-copy mt-0">{section.copy}</p>}
-                {section.cards && (
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {section.cards.map(([title, copy]) => (
-                      <article key={title} className="case-study-card">
-                        <h3>{title}</h3>
-                        <p>{copy}</p>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </div>
+        <section className="project-facts" aria-label="Project overview">
+          <div><span>My role</span><strong>{project.role}</strong></div>
+          <div><span>Project scope</span><strong>{project.scope}</strong></div>
+          <div><span>Application type</span><strong>{project.platform}</strong></div>
+        </section>
+
+        <section className="project-stack" aria-label="Technology stack">
+          <div className="project-stack-heading"><span className="case-study-label">Built with</span><span>{project.stack.length} technologies and tools</span></div>
+          <ul>{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+
+        <section className="case-study-section project-content-section">
+          <SectionHeading index="01" eyebrow="Context" title="The problem and the approach" />
+          <div className="project-prose">{project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        </section>
+
+        <section className="case-study-section project-content-section">
+          <SectionHeading index="02" eyebrow="System flow" title="How it works" description="A simplified view of the user and application flow—not a claim that every step runs in one synchronous request." />
+          <ol className="project-workflow">
+            {project.workflow.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{index < project.workflow.length - 1 && <FiArrowRight aria-hidden="true" />}</li>)}
+          </ol>
+          <div className="project-architecture-grid">
+            {project.architecture.map((item) => {
+              const Icon = iconMap[item.icon] || FiLayers;
+              return <article className="project-architecture-card" key={item.title}><span className="project-architecture-icon"><Icon aria-hidden="true" /></span><h3>{item.title}</h3><p>{item.body}</p></article>;
+            })}
+          </div>
+        </section>
+
+        {project.data && (
+          <section className="case-study-section project-content-section">
+            <SectionHeading index="03" eyebrow="Data model" title="The core domain" description="The main records and the relationships that shape the application." />
+            <div className="project-domain-grid">{project.data.map((item, index) => <article key={item.name}><span>0{index + 1}</span><h3>{item.name}</h3><p>{item.detail}</p></article>)}</div>
+          </section>
+        )}
+
+        {project.decisions && (
+          <section className="case-study-section project-content-section">
+            <SectionHeading index={project.data ? "04" : "03"} eyebrow="Engineering judgement" title="Decisions and trade-offs" description="The reasoning behind the implementation matters as much as the list of technologies." />
+            <div className="project-decision-list">
+              {project.decisions.map((item, index) => <article key={item.title}><div className="project-decision-number">0{index + 1}</div><div><h3>{item.title}</h3><div className="project-decision-columns"><div><span>Constraint</span><p>{item.context}</p></div><div><span>Decision</span><p>{item.decision}</p></div><div><span>Trade-off / outcome</span><p>{item.result}</p></div></div></div></article>)}
             </div>
           </section>
-        ))}
-      </div>
-      <div className="container-wide mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-[var(--line)] pt-8">
-        <p className="text-sm text-[var(--muted)]">Interested in the implementation?</p>
-        <a href={project.repo} target="_blank" rel="noopener noreferrer" className="text-link">Explore the source on GitHub <FiArrowUpRight /></a>
+        )}
+
+        {project.verification && (
+          <section className="case-study-section project-content-section">
+            <SectionHeading index="05" eyebrow="Quality" title="How I verify the work" />
+            <ul className="project-check-list">{project.verification.map((item) => <li key={item}><FiCheck aria-hidden="true" /><span>{item}</span></li>)}</ul>
+          </section>
+        )}
+
+        {project.boundaries && (
+          <section className="case-study-section project-content-section">
+            <SectionHeading index={project.verification ? "06" : project.data ? "05" : "04"} eyebrow="Scope and limitations" title="What this project does—and does not—claim" description="Clear boundaries make the technical story more credible." />
+            <ul className="project-boundary-list">{project.boundaries.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+        )}
+
+        <section className="case-study-section project-content-section project-reflection">
+          <SectionHeading index="07" eyebrow="Reflection" title="What I learned" />
+          <p>{project.learning}</p>
+        </section>
+
+        <section className="project-next-step">
+          <div><p className="case-study-label">Continue exploring</p><h2>See another project.</h2><p>Compare a different part of my development work and the problems I focused on.</p></div>
+          <a href={`/projects/${next.slug}`} className="project-next-link"><span><small>Next case study / {next.number}</small><strong>{next.title}</strong></span><FiArrowRight aria-hidden="true" /></a>
+        </section>
+
+        <footer className="project-detail-footer">
+          <a href={`/projects/${previous.slug}`} className="project-back-link"><FiArrowLeft aria-hidden="true" /> Previous: {previous.title}</a>
+          <a href="/#contact" className="text-link">Discuss my work <FiArrowUpRight aria-hidden="true" /></a>
+        </footer>
       </div>
     </main>
   );
-};
+}
 
 export default ProjectDetail;
