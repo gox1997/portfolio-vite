@@ -2,7 +2,7 @@ const milestones = [
   {
     period: "2012—2016",
     label: "Education",
-    title: "XI. gimnazija",
+    title: "XI Gymnasium",
     detail: "Completed secondary education in Zagreb.",
   },
   {
