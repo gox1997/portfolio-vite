@@ -20,7 +20,7 @@ const projects = [
     title: "Chat Application",
     description: "A browser-based messaging project exploring real-time communication and a responsive chat interface with Scaledrone.",
     img: "/assets/scaledrone.png",
-    techStack: ["Next.js", "Tailwind CSS", "Scaledrone"],
+    techStack: ["Next.js", "React", "Scaledrone", "CSS Modules"],
     liveUrl: "https://chat-app-scaledrone-six.vercel.app/",
     repoUrl: "https://github.com/gox1997/chat-app-scaledrone",
   },
