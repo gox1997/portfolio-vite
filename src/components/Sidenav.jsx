@@ -2,10 +2,10 @@ import { useState } from "react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Toolkit" },
-  { href: "#background", label: "Background" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Toolkit" },
+  { href: "/#background", label: "Background" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const Sidenav = () => {
@@ -15,7 +15,7 @@ const Sidenav = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]/80 bg-[rgba(16,24,32,0.88)] backdrop-blur-xl">
       <nav className="container-wide flex h-14 items-center justify-between" aria-label="Main navigation">
-        <a href="#main" onClick={closeMenu} className="group flex items-center gap-2.5" aria-label="Goran Škaljac, home">
+        <a href="/#main" onClick={closeMenu} className="group flex items-center gap-2.5" aria-label="Goran Škaljac, home">
           <span className="flex h-7 w-7 items-center justify-center bg-[var(--accent)] font-[var(--display)] text-xs font-bold tracking-tight text-[var(--on-accent)]">GŠ</span>
           <span className="font-[var(--display)] text-[13px] font-extrabold tracking-tight text-[var(--ink)]">GORAN ŠKALJAC<span className="text-[var(--accent)]">.</span></span>
         </a>
