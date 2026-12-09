@@ -1,48 +1,63 @@
-import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
+import { TypeAnimation } from "react-type-animation";
+import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
 
 const Main = () => (
-  <section id="main" className="relative flex min-h-[calc(100svh-76px)] items-center border-b border-[var(--line)]">
-    <div className="container-wide grid items-center gap-14 py-20 lg:grid-cols-[1fr_260px] lg:py-28">
-      <div className="max-w-[800px]">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8da96c] opacity-40" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#6f8e4d]" />
-          </span>
-          <span className="eyebrow">Software developer · Zagreb, Croatia</span>
-        </div>
+  <section id="main" className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#101813]">
+    <img
+      src="/assets/withdarkshades-nfTVDjMaXYc-unsplash.jpg"
+      alt=""
+      aria-hidden="true"
+      fetchPriority="high"
+      className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    />
+    <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,15,11,.88)_0%,rgba(8,15,11,.72)_48%,rgba(8,15,11,.32)_100%)]" />
+    <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(8,15,11,.48),transparent_48%)]" />
 
-        <h1 className="max-w-[900px] font-[var(--display)] text-[clamp(3.35rem,9vw,7.8rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-[var(--ink)]">
-          Building for the <span className="font-normal italic text-[#75866b]">web</span>, with purpose.
+    <div className="container-wide grid w-full items-center gap-12 pb-16 pt-28 lg:grid-cols-[1fr_230px] lg:py-32">
+      <div className="max-w-[850px]">
+        <p className="mb-7 inline-flex items-center gap-3 font-[var(--mono)] text-[11px] uppercase tracking-[.16em] text-white/75">
+          <span className="h-px w-7 bg-[#c4e69a]" />
+          Software developer · Zagreb, Croatia
+        </p>
+
+        <h1 className="font-[var(--display)] text-[clamp(3.2rem,8vw,7.4rem)] font-semibold leading-[.98] tracking-[-.075em] text-white">
+          Hi! I&apos;m Goran<span className="text-[#c4e69a]">.</span>
         </h1>
 
-        <div className="mt-9 grid gap-8 md:grid-cols-[minmax(0,470px)_1fr] md:items-end">
-          <p className="max-w-[470px] text-base leading-[1.85] text-[var(--muted)] md:text-lg">
-            I&apos;m Goran — a developer focused on the craft of creating useful, considered digital experiences. I work across frontend and full-stack projects, turning ideas into responsive applications.
-          </p>
-          <div className="flex flex-wrap gap-3 md:justify-end">
-            <a href="#projects" className="button-primary">Explore my work <FiArrowUpRight aria-hidden="true" /></a>
-            <a href="#contact" className="button-secondary">Get in touch</a>
-          </div>
+        <div className="mt-5 min-h-[1.5em] font-[var(--display)] text-[clamp(1.55rem,3.3vw,2.65rem)] font-medium tracking-[-.045em] text-white">
+          <TypeAnimation
+            sequence={["Software Developer", 2000, "Tech enthusiast", 2000, "Coder", 2000]}
+            wrapper="span"
+            speed={50}
+            repeat={Infinity}
+            cursor
+          />
+        </div>
+
+        <p className="mt-7 max-w-[560px] text-base leading-[1.85] text-white/75 md:text-lg">
+          I build thoughtful web experiences, from polished interfaces to full-stack applications. Explore selected projects and the technologies behind them.
+        </p>
+
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href="#projects" className="inline-flex min-h-12 items-center gap-3 bg-[#c4e69a] px-5 text-sm font-bold text-[#17211b] transition-transform hover:-translate-y-0.5">
+            Explore my work <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <a href="#contact" className="inline-flex min-h-12 items-center border border-white/40 px-5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10">
+            Get in touch
+          </a>
         </div>
       </div>
 
-      <aside className="hidden border-l border-[var(--line)] pl-7 lg:block">
-        <p className="eyebrow">Currently focused on</p>
-        <ul className="mt-5 space-y-4 text-sm font-medium text-[var(--ink)]">
-          <li className="flex items-center justify-between gap-3">Frontend engineering <span className="text-[#81966e]">01</span></li>
-          <li className="flex items-center justify-between gap-3">Full-stack applications <span className="text-[#81966e]">02</span></li>
-          <li className="flex items-center justify-between gap-3">Product-minded UX <span className="text-[#81966e]">03</span></li>
-        </ul>
-        <div className="mt-12 flex items-center gap-4 border-t border-[var(--line)] pt-5">
-          <a href="https://github.com/gox1997" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="text-[var(--muted)] transition-colors hover:text-[var(--ink)]"><FiGithub size={19} /></a>
-          <a href="https://www.linkedin.com/in/goran-%C5%A1kaljac-0167432b4" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="text-[var(--muted)] transition-colors hover:text-[var(--ink)]"><FiLinkedin size={19} /></a>
+      <aside className="hidden border-l border-white/25 pl-6 text-white lg:block">
+        <p className="font-[var(--mono)] text-[10px] uppercase tracking-[.15em] text-white/60">Find me online</p>
+        <div className="mt-5 flex items-center gap-5">
+          <a href="https://github.com/gox1997" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="text-white/80 transition-colors hover:text-[#c4e69a]"><FiGithub size={21} /></a>
+          <a href="https://www.linkedin.com/in/goran-%C5%A1kaljac-0167432b4" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="text-white/80 transition-colors hover:text-[#c4e69a]"><FiLinkedin size={21} /></a>
         </div>
+        <p className="mt-10 font-[var(--mono)] text-[10px] uppercase leading-6 tracking-[.12em] text-white/55">Frontend<br />& full-stack<br />development</p>
       </aside>
-
-      <a href="#projects" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] font-medium uppercase tracking-[.16em] text-[var(--muted)] lg:flex">
-        Scroll to explore <FiArrowDownRight aria-hidden="true" />
-      </a>
     </div>
   </section>
-)
+);
+
+export default Main;
