@@ -146,7 +146,7 @@ const projects = [
     summary: "A React weather application with city lookup, current weather details, a five-day forecast and quick access to recent searches.",
     image: "/assets/weather-app_screenshot.png",
     imageAlt: "Weather dashboard project screenshot",
-    live: "https://weather-app-alpha-virid-50.vercel.app/",
+    live: "https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/",
     repo: "https://github.com/gox1997/weather-app",
     stack: ["React 19", "Vite", "JavaScript", "Tailwind CSS", "OpenWeather API"],
     role: "Independent frontend implementation",
