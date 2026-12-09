@@ -5,7 +5,7 @@ const projects = [
     number: "01",
     category: "Full-stack application",
     title: "Property Booking Manager",
-    description: "A property-management application built with Next.js, TypeScript and Supabase. A deeper look at the product, its data model and authentication flow is the next step in this case study.",
+    description: "A full-stack property-management application built with Next.js, TypeScript and Supabase, focused on authentication, structured data, and a clear workflow for managing property information.",
     img: "/assets/promanage.png",
     techStack: ["Next.js", "TypeScript", "Supabase"],
     liveUrl: "https://property-booking-manager.vercel.app/",
