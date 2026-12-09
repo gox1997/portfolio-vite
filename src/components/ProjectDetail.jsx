@@ -285,7 +285,7 @@ function ProjectDetail({ slug }) {
         </section>
 
         {project.screenshots && (
-          <section className="project-screenshot-section" aria-labelledby="project-screenshots-heading">
+          <section id="screenshots" className="project-screenshot-section" aria-labelledby="project-screenshots-heading">
             <div className="project-screenshot-heading">
               <div><p className="case-study-label">Product evidence</p><h2 id="project-screenshots-heading">The application, in context.</h2></div>
               <p>Real screenshots from the deployed project—not concept mockups.</p>
@@ -305,6 +305,8 @@ function ProjectDetail({ slug }) {
           <span>On this page</span>
           <a href="#context">Context</a>
           <a href="#system">How it works</a>
+          {project.screenshots && <a href="#screenshots">Screenshots</a>}
+          {project.verification && <a href="#verification">Testing evidence</a>}
           <a href="#decisions">Engineering decisions</a>
           <a href="#scope">Limitations</a>
           <a href="#reflection">Reflection</a>
@@ -345,7 +347,7 @@ function ProjectDetail({ slug }) {
         )}
 
         {project.verification && (
-          <section className="case-study-section project-content-section">
+          <section id="verification" className="case-study-section project-content-section">
             <SectionHeading index="05" eyebrow="Quality" title="How I verify the work" />
             <ul className="project-check-list">{project.verification.map((item) => <li key={item}><FiCheck aria-hidden="true" /><span>{item}</span></li>)}</ul>
           {project.verificationEvidence && (
