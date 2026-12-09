@@ -562,3 +562,49 @@ button, [role="button"] { border-radius: 999px; }
   .site-shell #background article,
   .site-shell #skills article { padding: 18px; }
 }
+
+
+/* Technology marks: consistent scale, inherited colour and readable labels */
+.technology-chip {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.technology-chip-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--accent);
+}
+.project-card .technology-chip {
+  min-height: 29px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+.project-card .technology-chip-icon {
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+}
+#skills .technology-chip {
+  min-height: 38px;
+  padding: 9px 13px;
+  background: var(--surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card-visual:hover .project-card-image img,
+  .project-card .text-link:hover,
+  .project-next-link:hover {
+    transform: none;
+  }
+}
