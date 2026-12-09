@@ -4,18 +4,26 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Work from "./components/Work";
 import Contact from "./components/Contact";
+import ProjectDetail from "./components/ProjectDetail";
 
 function App() {
+  const projectMatch = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+  const projectSlug = projectMatch?.[1];
+
   return (
     <div className="site-shell">
       <Sidenav />
-      <main>
-        <Main />
-        <Projects />
-        <Skills />
-        <Work />
-        <Contact />
-      </main>
+      {projectSlug ? (
+        <ProjectDetail slug={projectSlug} />
+      ) : (
+        <main>
+          <Main />
+          <Projects />
+          <Skills />
+          <Work />
+          <Contact />
+        </main>
+      )}
       <footer className="border-t border-[var(--line)] py-6">
         <div className="container-wide flex flex-col gap-2 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Goran Škaljac</span>
