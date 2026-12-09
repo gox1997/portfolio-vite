@@ -665,6 +665,140 @@ button, [role="button"] { border-radius: 999px; }
 }
 
 /* Keep small text readable without flattening the site's type scale. */
-.site-shell :is(small, span, a, p, li, button, label, figcaption, code, time, .section-kicker, .eyebrow, .case-study-label, .project-detail-counter, .project-facts strong, .project-stack li, .case-study-index, .project-workflow li > strong, .project-domain-grid article > span, .project-decision-number, .project-decision-columns span, .project-next-link small, .project-browser-address, .project-browser-indicator, .project-card-number, .technology-chip, .project-toc > span, .project-toc a) {
+.site-shell :is(small, span, a, p, li, button, label, strong, b, em, figcaption, code, pre, time, th, td, dt, dd, summary, legend, output, address, blockquote, .section-kicker, .eyebrow, .case-study-label, .project-detail-counter, .project-facts strong, .project-stack li, .case-study-index, .project-workflow li > strong, .project-domain-grid article > span, .project-decision-number, .project-decision-columns span, .project-next-link small, .project-browser-address, .project-browser-indicator, .project-card-number, .technology-chip, .project-toc > span, .project-toc a) {
   font-size: max(12px, 1em) !important;
+}
+
+ 
+/* Property Booking Manager: real interface captures and verifiable engineering evidence */
+.project-screenshot-section {
+  padding: 58px 0 34px;
+  border-top: 1px solid var(--line);
+}
+.project-screenshot-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.project-screenshot-heading h2 {
+  margin-top: 10px;
+  color: var(--ink);
+  font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.12 var(--display);
+  letter-spacing: -.045em;
+}
+.project-screenshot-heading > p {
+  max-width: 310px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.project-screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.project-screenshot-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.project-screenshot-featured { grid-column: 1 / -1; }
+.project-screenshot-image {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: linear-gradient(145deg, #0d171f, #15232c);
+}
+.project-screenshot-featured .project-screenshot-image { min-height: 300px; }
+.project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 470px;
+  border: 1px solid rgba(167, 181, 189, .18);
+  border-radius: 10px;
+  object-fit: contain;
+  object-position: top center;
+}
+.project-screenshot-card figcaption {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px 18px;
+  border-top: 1px solid rgba(167, 181, 189, .12);
+}
+.project-screenshot-number {
+  color: var(--accent);
+  font: 500 11px/1.5 var(--mono);
+}
+.project-screenshot-card figcaption strong {
+  color: var(--ink);
+  font: 700 14px/1.4 var(--display);
+}
+.project-screenshot-card figcaption p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.project-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0 0 74px;
+}
+.project-evidence-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.project-evidence-card > span {
+  color: var(--accent);
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.project-evidence-card h3 {
+  margin-top: 12px;
+  color: var(--ink);
+  font: 700 15px/1.4 var(--display);
+}
+.project-evidence-card p {
+  flex: 1;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.project-evidence-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.project-evidence-card a:hover { color: var(--accent-strong); }
+@media (max-width: 800px) {
+  .project-evidence-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .project-screenshot-section { padding-top: 42px; }
+  .project-screenshot-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .project-screenshot-grid { grid-template-columns: 1fr; }
+  .project-screenshot-featured { grid-column: auto; }
+  .project-screenshot-image, .project-screenshot-featured .project-screenshot-image { min-height: 0; padding: 8px; }
+  .project-evidence-grid { margin-left: 40px; }
 }
