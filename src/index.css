@@ -169,7 +169,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 
 
 /* Refined project media and interaction surfaces */
-:where(button, [role="button"], .button-primary, .button-secondary, .project-next-link) {
+button, [role="button"], .button-primary, .button-secondary, .project-next-link {
   border-radius: 12px;
 }
 .project-detail-visual {
