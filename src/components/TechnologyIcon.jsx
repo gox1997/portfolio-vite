@@ -14,7 +14,7 @@ import {
   SiVite,
   SiVisualstudiocode,
 } from "react-icons/si";
-import { FiActivity, FiCode, FiLayers, FiRadio, FiShield } from "react-icons/fi";
+import { FiActivity, FiCloud, FiCode, FiLayers, FiRadio, FiShield } from "react-icons/fi";
 
 const technologyIcons = {
   "JavaScript": SiJavascript,
@@ -33,6 +33,7 @@ const technologyIcons = {
   "VS Code": SiVisualstudiocode,
   "Vercel": SiVercel,
   "Scaledrone": FiRadio,
+  "OpenWeather API": FiCloud,
   "CSS Modules": FiLayers,
   "Zod": FiShield,
   "Vitest": FiActivity,
