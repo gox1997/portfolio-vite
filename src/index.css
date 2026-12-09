@@ -166,3 +166,48 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
   .project-next-step { padding: 22px; }
   .project-detail-footer { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Refined project media and interaction surfaces */
+:where(button, [role="button"], .button-primary, .button-secondary, .project-next-link) {
+  border-radius: 12px;
+}
+.project-detail-visual {
+  border-radius: 18px;
+  background: linear-gradient(145deg, #17242c, #0d151b);
+}
+.project-detail-visual img {
+  width: 100%;
+  height: clamp(260px, 34vw, 440px);
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  padding: 16px;
+  object-fit: contain;
+  object-position: center;
+  background: radial-gradient(ellipse at 50% 45%, rgba(65, 87, 91, .22), transparent 72%);
+}
+.project-detail-visual figcaption {
+  border-top: 1px solid rgba(167, 181, 189, .12);
+}
+.project-stack li {
+  border-radius: 8px;
+}
+.project-workflow li,
+.project-architecture-card,
+.project-domain-grid article,
+.project-next-step,
+.project-reflection > p {
+  border-radius: 14px;
+}
+.project-architecture-icon {
+  border-radius: 10px;
+}
+.project-next-link {
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .project-detail-visual img {
+    height: clamp(220px, 62vw, 320px);
+    padding: 10px;
+  }
+}
