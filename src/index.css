@@ -441,6 +441,16 @@ button, [role="button"] { border-radius: 999px; }
   border: 1px solid var(--line);
   background: var(--surface);
 }
+.project-card .technology-chip {
+  min-height: 29px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+.project-card .technology-chip-icon {
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+}
 .project-card .text-link { transition: color .2s ease, transform .2s ease; }
 .project-card .text-link:hover { transform: translateY(-1px); }
 .site-shell nav a,
@@ -652,4 +662,9 @@ button, [role="button"] { border-radius: 999px; }
   .project-toc > span { width: 100%; }
   .project-toc a { font-size: 10px; }
   .project-content-section[id] { scroll-margin-top: 145px; }
+}
+
+/* Enforce a readable 12px minimum for all rendered text, including labels and metadata. */
+.site-shell * {
+  font-size: max(12px, 1em) !important;
 }
