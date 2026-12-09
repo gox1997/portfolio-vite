@@ -1,4 +1,3 @@
-import { TypeAnimation } from "react-type-animation";
 import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
 
 const Main = () => (
@@ -24,18 +23,12 @@ const Main = () => (
           Hi! I&apos;m Goran<span className="text-[#c6f36a]">.</span>
         </h1>
 
-        <div className="mt-5 min-h-[1.5em] font-[var(--display)] text-[clamp(1.55rem,3.3vw,2.65rem)] font-medium tracking-[-.045em] text-white">
-          <TypeAnimation
-            sequence={["Web Developer", 2000, "Tech enthusiast", 2000, "Coder", 2000]}
-            wrapper="span"
-            speed={50}
-            repeat={Infinity}
-            cursor
-          />
-        </div>
+        <p className="mt-5 max-w-[760px] font-[var(--display)] text-[clamp(1.55rem,3.3vw,2.65rem)] font-medium leading-[1.2] tracking-[-.045em] text-white">
+          I build responsive web applications with React, Next.js and TypeScript.
+        </p>
 
         <p className="mt-7 max-w-[560px] text-base leading-[1.85] text-white/75 md:text-lg">
-          I build thoughtful web experiences, from polished interfaces to full-stack applications. Explore selected projects and the technologies behind them.
+          From accessible interfaces to full-stack workflows, I focus on clear user experiences, reliable implementation and learning through real projects.
         </p>
 
         <div className="mt-9 flex flex-wrap gap-3">
