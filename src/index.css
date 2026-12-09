@@ -664,7 +664,7 @@ button, [role="button"] { border-radius: 999px; }
   .project-content-section[id] { scroll-margin-top: 145px; }
 }
 
-/* Enforce a readable 12px minimum for all rendered text, including labels and metadata. */
-.site-shell * {
+/* Keep small text readable without flattening the site's type scale. */
+.site-shell :is(small, span, a, p, li, button, label, figcaption, code, time, .section-kicker, .eyebrow, .case-study-label, .project-detail-counter, .project-facts strong, .project-stack li, .case-study-index, .project-workflow li > strong, .project-domain-grid article > span, .project-decision-number, .project-decision-columns span, .project-next-link small, .project-browser-address, .project-browser-indicator, .project-card-number, .technology-chip, .project-toc > span, .project-toc a) {
   font-size: max(12px, 1em) !important;
 }
