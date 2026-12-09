@@ -335,3 +335,130 @@ button, [role="button"] { border-radius: 999px; }
   .project-detail-actions { align-items: stretch; }
   .project-detail-actions a { justify-content: center; }
 }
+
+
+/* Site-wide rounded visual system: editorial surfaces, browser frames and pill actions */
+.site-shell :is(.button-primary, .button-secondary, button, [role="button"], a[class*="min-h-"][class*="inline-flex"]) {
+  border-radius: 999px;
+}
+.site-shell :is(.button-primary, .button-secondary) {
+  min-height: 50px;
+  padding-inline: 22px;
+}
+.site-shell :is(.button-primary, .button-secondary):focus-visible,
+.site-shell button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.site-shell :is(.case-study-card, .project-architecture-card, .project-domain-grid article, .project-workflow li, .project-next-step, .project-reflection > p) {
+  border-radius: 18px;
+}
+.site-shell :is(.project-stack li, .project-card ul li) {
+  border-radius: 999px;
+}
+.site-shell .project-card {
+  min-width: 0;
+}
+.project-card-visual {
+  overflow: hidden;
+  border: 1px solid rgba(167, 181, 189, .24);
+  border-radius: 22px;
+  background: #0c151d;
+  box-shadow: 0 20px 58px rgba(0, 0, 0, .24);
+  isolation: isolate;
+}
+.project-card-browser {
+  display: grid;
+  min-height: 42px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(167, 181, 189, .14);
+  background: linear-gradient(180deg, #1d2a34, #15212a);
+}
+.project-card-browser .project-browser-address { max-width: 100%; }
+.project-card-browser .project-browser-indicator { white-space: nowrap; }
+.project-card-image {
+  display: flex;
+  aspect-ratio: 16 / 10;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(9px, 1.5vw, 18px);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(198, 243, 106, .075), transparent 68%),
+    linear-gradient(145deg, #111e27, #0b141c);
+}
+.project-card-image-featured { aspect-ratio: 16 / 8; }
+.project-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(167, 181, 189, .17);
+  border-radius: 12px;
+  background: #17242c;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .45s ease, border-color .25s ease;
+}
+.project-card-visual:hover .project-card-image img {
+  transform: scale(1.015);
+  border-color: rgba(198, 243, 106, .42);
+}
+.project-card-number {
+  position: absolute;
+  top: 55px;
+  left: 18px;
+  padding: 7px 11px;
+  border: 1px solid rgba(167, 181, 189, .22);
+  border-radius: 999px;
+  background: rgba(16, 24, 32, .88);
+  color: var(--ink);
+  font: 500 9px/1 var(--mono);
+  letter-spacing: .08em;
+  backdrop-filter: blur(12px);
+}
+.project-card-open {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(198, 243, 106, .45);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform .25s ease, background .25s ease;
+}
+.project-card-visual:hover .project-card-open { transform: translate(2px, -2px); background: var(--accent-strong); }
+.project-card .eyebrow { color: var(--accent); }
+.project-card h3 { letter-spacing: -.045em; }
+.project-card ul li {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.project-card .text-link { transition: color .2s ease, transform .2s ease; }
+.project-card .text-link:hover { transform: translateY(-1px); }
+.site-shell nav a,
+.site-shell .project-back-link,
+.site-shell .text-link {
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.site-shell :is(input, textarea, select) {
+  border-radius: 14px;
+}
+.site-shell :is(.project-detail-visual, .project-card-visual) {
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+@media (max-width: 700px) {
+  .project-card-visual { border-radius: 17px; }
+  .project-card-browser { grid-template-columns: auto minmax(0, 1fr); gap: 9px; padding-inline: 11px; }
+  .project-card-browser .project-browser-indicator { display: none; }
+  .project-card-image, .project-card-image-featured { aspect-ratio: 4 / 3; padding: 9px; }
+  .project-card-number { top: 53px; left: 13px; }
+  .project-card-open { right: 12px; bottom: 12px; width: 38px; height: 38px; }
+}
