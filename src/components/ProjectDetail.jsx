@@ -10,6 +10,7 @@ import {
   FiLock,
   FiZap,
 } from "react-icons/fi";
+import { TechnologyIcon } from "./TechnologyIcon";
 
 const projects = [
   {
@@ -262,7 +263,7 @@ function ProjectDetail({ slug }) {
 
         <section className="project-stack" aria-label="Technology stack">
           <div className="project-stack-heading"><span className="case-study-label">Built with</span><span>{project.stack.length} technologies and tools</span></div>
-          <ul>{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+          <ul>{project.stack.map((item) => <li key={item} className="technology-chip"><TechnologyIcon name={item.replace(/ \\d+$/, "")} className="technology-chip-icon" /><span>{item}</span></li>)}</ul>
         </section>
 
         <section className="case-study-section project-content-section">
