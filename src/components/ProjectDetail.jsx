@@ -242,8 +242,15 @@ function ProjectDetail({ slug }) {
             </div>
           </div>
           <figure className="project-detail-visual">
-            <img src={project.image} alt={project.imageAlt} />
-            <figcaption><span>Project interface</span><span>Independent development</span></figcaption>
+            <div className="project-browser-bar" aria-hidden="true">
+              <span className="project-browser-dots"><i /><i /><i /></span>
+              <span className="project-browser-address">goran-skaljac.dev / projects / {project.slug}</span>
+              <span className="project-browser-indicator">CASE STUDY</span>
+            </div>
+            <div className="project-visual-stage">
+              <img src={project.image} alt={project.imageAlt} />
+            </div>
+            <figcaption><span>Actual project interface</span><span>{project.platform}</span></figcaption>
           </figure>
         </header>
 
