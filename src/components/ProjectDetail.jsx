@@ -22,6 +22,11 @@ const projects = [
     summary: "A property-management application for accommodation operators to organise properties, guest records and reservations in one authenticated workspace.",
     image: "/assets/promanage.png",
     imageAlt: "Property Booking Manager application dashboard",
+    screenshots: [
+      { src: "https://raw.githubusercontent.com/gox1997/property-booking-manager/main/docs/assets/screenshots/dashboard.png", alt: "Property Booking Manager dashboard with management overview", title: "Dashboard", detail: "At-a-glance overview of the property and booking workspace." },
+      { src: "https://raw.githubusercontent.com/gox1997/property-booking-manager/main/docs/assets/screenshots/properties.png", alt: "Property Booking Manager properties management screen", title: "Property management", detail: "Property records that provide the context for each reservation." },
+      { src: "https://raw.githubusercontent.com/gox1997/property-booking-manager/main/docs/assets/screenshots/bookings.png", alt: "Property Booking Manager bookings management screen", title: "Booking management", detail: "Reservation records connected to their property and guest." }
+    ],
     live: "https://property-booking-manager.vercel.app/",
     repo: "https://github.com/gox1997/property-booking-manager",
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase Auth", "PostgreSQL", "Zod", "Vitest", "Tailwind CSS 4"],
@@ -51,9 +56,14 @@ const projects = [
       { title: "The server calculates the booking total", context: "A browser-submitted price can be changed before the request reaches the server.", decision: "Read the property's nightly rate and calculate the total from the validated dates on the server.", result: "The persisted total is derived from trusted application data, not a client-provided amount." }
     ],
     verification: [
-      "Vitest unit tests cover date-overlap, monthly-revenue and safe-redirect helpers.",
-      "The GitHub Actions workflow runs linting, TypeScript checks, unit tests and a production build.",
-      "The repository documents the schema, RLS policies and booking exclusion constraint."
+      "The checked-in Vitest suite includes a unit test for the date-overlap helper.",
+      "The GitHub Actions workflow is configured to run ESLint, TypeScript checking, Vitest and a production build on pushes and pull requests targeting main.",
+      "The repository includes versioned SQL migrations for the application schema, Row-Level Security policies and booking-overlap exclusion constraint."
+    ],
+    verificationEvidence: [
+      { label: "Unit test", title: "Date-overlap logic", detail: "A focused Vitest test exercises the helper used to detect conflicting booking date ranges.", href: "https://github.com/gox1997/property-booking-manager/tree/main/lib/helpers", link: "Inspect helper and tests" },
+      { label: "Continuous integration", title: "Automated quality pipeline", detail: "The checked-in workflow defines lint, TypeScript, unit-test and production-build jobs for pull requests and pushes to main.", href: "https://github.com/gox1997/property-booking-manager/blob/main/.github/workflows/ci.yml", link: "View CI workflow" },
+      { label: "Database safeguards", title: "Schema and integrity migrations", detail: "Versioned SQL migrations define owner-scoped RLS policies, relational constraints and the booking date-overlap guard.", href: "https://github.com/gox1997/property-booking-manager/tree/main/supabase/migrations", link: "Review SQL migrations" }
     ],
     boundaries: [
       "This is an independently developed portfolio project, not a commercially operated property-management service.",
@@ -274,6 +284,23 @@ function ProjectDetail({ slug }) {
           <ul>{project.stack.map((item) => <li key={item} className="technology-chip"><TechnologyIcon name={item.replace(/\s+\d+$/, "")} className="technology-chip-icon" /><span>{item}</span></li>)}</ul>
         </section>
 
+        {project.screenshots && (
+          <section className="project-screenshot-section" aria-labelledby="project-screenshots-heading">
+            <div className="project-screenshot-heading">
+              <div><p className="case-study-label">Product evidence</p><h2 id="project-screenshots-heading">The application, in context.</h2></div>
+              <p>Real screenshots from the deployed project—not concept mockups.</p>
+            </div>
+            <div className="project-screenshot-grid">
+              {project.screenshots.map((shot, index) => (
+                <figure className={`project-screenshot-card ${index === 0 ? "project-screenshot-featured" : ""}`} key={shot.title}>
+                  <div className="project-screenshot-image"><img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" /></div>
+                  <figcaption><span className="project-screenshot-number">0{index + 1}</span><div><strong>{shot.title}</strong><p>{shot.detail}</p></div></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         <nav className="project-toc" aria-label="On this page">
           <span>On this page</span>
           <a href="#context">Context</a>
@@ -321,6 +348,16 @@ function ProjectDetail({ slug }) {
           <section className="case-study-section project-content-section">
             <SectionHeading index="05" eyebrow="Quality" title="How I verify the work" />
             <ul className="project-check-list">{project.verification.map((item) => <li key={item}><FiCheck aria-hidden="true" /><span>{item}</span></li>)}</ul>
+          {project.verificationEvidence && (
+            <div className="project-evidence-grid">
+              {project.verificationEvidence.map((item) => (
+                <article className="project-evidence-card" key={item.title}>
+                  <span>{item.label}</span><h3>{item.title}</h3><p>{item.detail}</p>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">{item.link} <FiArrowUpRight aria-hidden="true" /></a>
+                </article>
+              ))}
+            </div>
+          )}
           </section>
         )}
 
