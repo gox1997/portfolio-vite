@@ -61,5 +61,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 }
 
 #skills {
-  scroll-margin-top: 100px; /* Adjust to match your sticky header height */
+  scroll-margin-top: 120px; /* Adjust to match your sticky header height */
 }
