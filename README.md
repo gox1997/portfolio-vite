@@ -1,36 +1,137 @@
-# Portfolio - Goran Skaljac
+# Goran Škaljac — Web Developer Portfolio
 
-Modern frontend developer portfolio built with React, Vite, and Tailwind CSS.
+A responsive developer portfolio built with **React 18, Vite 5 and Tailwind CSS 3**. The site presents selected work as engineering case studies, with emphasis on implementation details, technical decisions, verification evidence and honest project boundaries.
 
-## 🚀 Live Demo
+**Live portfolio:** https://portfolio-vite-dun.vercel.app/
 
-**[View Live Site](https://portfolio-vite-dun.vercel.app/)**
+## Purpose
 
-## 📋 Features
+This portfolio is designed to explain the engineering behind each project—not simply display a collection of screenshots. Visitors can explore the applications, understand their main workflows, review architecture and data relationships, and inspect the reasoning behind selected implementation decisions.
 
-- Responsive design
-- Modern UI/UX
-- Contact form
-- Project showcase
-- Skills section
+## Selected work
 
-## 🛠️ Built With
+| Project | Focus | Technologies |
+| --- | --- | --- |
+| [Property Booking Manager](https://property-booking-manager.vercel.app/) | Full-stack property and booking management | Next.js, React, TypeScript, Supabase, PostgreSQL |
+| [Chat Application](https://chat-app-scaledrone-six.vercel.app/) | Real-time messaging prototype | Next.js, React, Scaledrone |
+| [E-commerce Interface](https://ecommerce-app-virid-two.vercel.app/) | Storefront and client-side shopping flows | React, Vite, React Router, Tailwind CSS |
+| [Weather Dashboard](https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/) | Current weather and forecast interface | React, Vite, JavaScript, OpenWeather API |
 
-- React
-- Vite
-- Tailwind CSS
+Each project has a dedicated case-study route:
+
+- `/projects/property-booking-manager`
+- `/projects/chat-application`
+- `/projects/e-commerce-interface`
+- `/projects/weather-dashboard`
+
+## Features
+
+- Responsive layout for desktop, tablet and mobile.
+- Four detailed project case studies with problem framing, workflows, architecture, trade-offs and limitations.
+- Project screenshot gallery with keyboard navigation, Escape-to-close, focus restoration and reduced-motion support.
+- Property Booking Manager case study with real application screenshots and links to repository-level test, CI and database evidence.
+- Contact and professional profile links.
+- Search metadata, Open Graph and Twitter card tags, Person structured data, sitemap and crawler directives.
+
+## Technology
+
+**Runtime and UI**
+- React 18
+- Vite 5
+- JavaScript (ES modules)
+- Tailwind CSS 3
 - React Icons
 
- ![Portfolio Preview](/public/assets/portfolio.png)
+**Developer tooling**
+- ESLint 9
+- npm
+- Git and GitHub
+- Vercel
 
-## 🏃‍♂️ Quick Start
+## Run locally
+
+### Requirements
+
+- Node.js 20 or newer
+- npm
+
+### Install and start
 
 ```bash
-# Install dependencies
+git clone https://github.com/gox1997/portfolio-vite.git
+cd portfolio-vite
 npm install
-
-# Run development server
 npm run dev
+```
 
-# Build for production
+Vite prints the local development URL in the terminal (normally `http://localhost:5173`).
+
+### Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create the production bundle in `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+Before opening a pull request, run:
+
+```bash
+npm run lint
 npm run build
+```
+
+## Repository structure
+
+```text
+.
+├── public/
+│   ├── assets/                 # Static images and favicon
+│   ├── robots.txt              # Crawler directives
+│   └── sitemap.xml             # Public portfolio routes
+├── src/
+│   ├── components/             # Page sections and project case studies
+│   ├── App.jsx                 # Home and project route selection
+│   ├── index.css               # Design system and responsive styling
+│   └── main.jsx                # React application entry point
+├── index.html                  # Initial document metadata and JSON-LD
+├── package.json
+├── vercel.json                 # SPA route rewrites
+└── README.md
+```
+
+## Routing and deployment
+
+The project uses Vite and client-side route selection for case-study pages. Vercel rewrites direct requests to the application entry point so nested project URLs can load and refresh.
+
+The production site is deployed at `https://portfolio-vite-dun.vercel.app/`. If the domain changes, update the canonical URL, Open Graph URLs, structured data, sitemap and robots references together.
+
+## Accessibility
+
+- Semantic page landmarks and heading structure.
+- Descriptive alternative text for meaningful project screenshots.
+- Keyboard-operable screenshot viewer with Escape and arrow-key support.
+- Focus restoration after the image viewer closes.
+- Visible focus indicators and reduced-motion handling.
+- Responsive layouts and readable typography.
+
+## SEO notes
+
+- Descriptive title and meta description for the portfolio homepage.
+- Canonical homepage URL and social-sharing metadata.
+- Schema.org `Person` structured data.
+- XML sitemap and `robots.txt`.
+- Project-specific title, description, canonical URL and social metadata are updated when a case-study route is opened.
+
+**Rendering limitation:** this is a client-rendered Vite single-page application. Project metadata is updated after React loads. Search engines that render JavaScript can process it, but some social-preview crawlers and limited crawlers may only read the initial HTML. Prerendering each case-study route is the next major SEO improvement.
+
+## Project integrity
+
+This is an independently developed portfolio and a record of ongoing learning through practical projects. Case studies distinguish implemented functionality from future production recommendations; they do not imply commercial operation or independent security certification.
+
+## Contact
+
+- **GitHub:** https://github.com/gox1997
+- **LinkedIn:** https://www.linkedin.com/in/goran-%C5%A1kaljac-0167432b4
+- **Location:** Zagreb, Croatia
