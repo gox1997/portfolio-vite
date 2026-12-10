@@ -278,6 +278,10 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
         onClick={(event) => {
           if (event.target === event.currentTarget) closeViewer();
         }}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeViewer();
+        }}
         onClose={() => triggerRef.current?.focus()}
       >
         <div className="project-screenshot-dialog-shell">
