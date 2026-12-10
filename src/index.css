@@ -1389,3 +1389,9 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 @media (prefers-reduced-motion: reduce) {
   .project-screenshot-dialog-stage img { will-change: auto; }
 }
+
+/* Keep gesture guidance clear of the viewer's screenshot counter. */
+.project-screenshot-gesture-hint { bottom: 58px; }
+@media (max-width: 700px) {
+  .project-screenshot-gesture-hint { bottom: 48px; }
+}
