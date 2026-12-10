@@ -319,19 +319,34 @@ function ProjectDetail({ slug }) {
     const previousTitle = document.title;
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.getAttribute("content");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    const previousOgTitle = ogTitle?.getAttribute("content");
-    const previousOgDescription = ogDescription?.getAttribute("content");
+    const metadata = [
+      ['meta[property="og:title"]', `${project.title} — Goran Škaljac`],
+      ['meta[property="og:description"]', project.summary],
+      ['meta[property="og:url"]', `https://portfolio-vite-dun.vercel.app/projects/${project.slug}`],
+      ['meta[property="og:image"]', `https://portfolio-vite-dun.vercel.app${project.image}`],
+      ['meta[property="og:image:alt"]', project.imageAlt],
+      ['meta[name="twitter:title"]', `${project.title} — Goran Škaljac`],
+      ['meta[name="twitter:description"]', project.summary],
+      ['meta[name="twitter:image"]', `https://portfolio-vite-dun.vercel.app${project.image}`],
+      ['link[rel="canonical"]', `https://portfolio-vite-dun.vercel.app/projects/${project.slug}`],
+    ];
+    const previousMetadata = metadata.map(([selector]) => {
+      const element = document.querySelector(selector);
+      return { element, content: element?.getAttribute(selector.startsWith('link') ? 'href' : 'content') };
+    });
     document.title = `${project.title} — Goran Škaljac`;
     description?.setAttribute("content", project.summary);
-    ogTitle?.setAttribute("content", `${project.title} — Goran Škaljac`);
-    ogDescription?.setAttribute("content", project.summary);
+    metadata.forEach(([selector, value]) => {
+      const element = document.querySelector(selector);
+      if (!element) return;
+      element.setAttribute(selector.startsWith('link') ? 'href' : 'content', value);
+    });
     return () => {
       document.title = previousTitle;
       if (description && previousDescription !== null) description.setAttribute("content", previousDescription);
-      if (ogTitle && previousOgTitle !== null) ogTitle.setAttribute("content", previousOgTitle);
-      if (ogDescription && previousOgDescription !== null) ogDescription.setAttribute("content", previousOgDescription);
+      previousMetadata.forEach(({ element, content }) => {
+        if (element && content !== null) element.setAttribute(element.tagName === 'LINK' ? 'href' : 'content', content);
+      });
     };
   }, [project]);
 
