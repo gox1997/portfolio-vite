@@ -1121,6 +1121,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 .project-screenshot-dialog,
 .project-screenshot-dialog[open] {
   position: fixed;
+  z-index: 2147483647;
   inset: 0;
   display: grid;
   width: 100vw;
@@ -1140,9 +1141,9 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   animation: none;
 }
 .project-screenshot-dialog::backdrop {
-  background: rgba(3, 8, 12, .82);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
-  backdrop-filter: blur(14px) saturate(115%);
+  background: rgba(3, 8, 12, .68);
+  -webkit-backdrop-filter: blur(26px) saturate(140%) brightness(.68);
+  backdrop-filter: blur(26px) saturate(140%) brightness(.68);
 }
 .project-screenshot-dialog-shell {
   position: relative;
@@ -1185,7 +1186,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 }
 .project-screenshot-dialog .project-screenshot-close {
   position: absolute;
-  z-index: 2;
+  z-index: 2147483647;
   top: 22px;
   right: 24px;
   width: 44px;
@@ -1198,7 +1199,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 }
 .project-screenshot-dialog .project-screenshot-nav {
   position: absolute;
-  z-index: 2;
+  z-index: 2147483647;
   top: 50%;
   width: 44px;
   height: 44px;
@@ -1213,6 +1214,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 .project-screenshot-dialog .project-screenshot-nav:last-child { right: 24px; }
 .project-screenshot-dialog .project-screenshot-viewer-count {
   position: absolute;
+  z-index: 2147483647;
   bottom: 20px;
   left: 50%;
   padding: 7px 11px;
