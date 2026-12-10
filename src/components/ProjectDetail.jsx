@@ -322,6 +322,10 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
         className="project-screenshot-dialog"
         aria-label={`${projectTitle} screenshot viewer`}
         onKeyDown={handleViewerKeyDown}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeViewer();
+        }}
         onClose={() => {
           setViewerOpen(false);
           triggerRef.current?.focus();
