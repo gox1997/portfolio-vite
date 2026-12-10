@@ -1017,6 +1017,12 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   object-position: top center;
 }
 .project-screenshot-card figcaption { border-top: 1px solid rgba(167, 181, 189, .12); }
+/* Do not enlarge previews inside clipped frames: preserve every screenshot edge. */
+.project-card-visual:hover .project-card-image img,
+.project-screenshot-trigger:hover .project-screenshot-image img,
+.project-screenshot-trigger:focus-visible .project-screenshot-image img {
+  transform: none;
+}
 .project-screenshot-dialog::backdrop {
   background: rgba(3, 8, 12, .68);
   -webkit-backdrop-filter: blur(12px) saturate(115%);
