@@ -427,10 +427,9 @@ function ProjectDetail({ slug }) {
               <span className="project-browser-dot" />
               <span className="project-browser-dot" />
               <span className="project-browser-dot" />
-              <span className="project-browser-label">Actual project interface</span>
+              <span className="project-browser-label">Project interface</span>
             </div>
             <img src={project.image} alt={project.imageAlt} />
-            <figcaption><span>Actual project interface</span><span>{project.platform}</span></figcaption>
           </figure>
         </header>
 
