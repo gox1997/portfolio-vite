@@ -17,7 +17,7 @@ const projects = [
     {
         number: "02",
         slug: "chat-application",
-        category: "Real-time web application",
+        category: "Real-time web app",
         title: "Chat App",
         description:
             "A browser-based messaging project exploring real-time communication and a responsive chat interface with Scaledrone.",
