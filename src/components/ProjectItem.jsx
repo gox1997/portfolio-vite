@@ -2,7 +2,7 @@ import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { TechnologyIcon } from "./TechnologyIcon";
 
 const ProjectItem = ({ number, slug, category, title, description, img, techStack, liveUrl, repoUrl, featured = false }) => (
-  <article className={`project-card ${featured ? "project-card-featured md:col-span-2" : ""}`}>
+  <article className={`project-card ${featured ? "project-card-featured md:col-span-2 lg:col-span-3" : ""}`}>
     <a
       href={`/projects/${slug}`}
       className="project-card-visual group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
