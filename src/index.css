@@ -1115,3 +1115,139 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   }
   .project-browser-label { font-size: 10px !important; }
 }
+
+
+/* Full-screen image viewer: the screenshot is the only element that zooms. */
+.project-screenshot-dialog,
+.project-screenshot-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f3f5f2;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+.project-screenshot-dialog::backdrop {
+  background: rgba(3, 8, 12, .82);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+}
+.project-screenshot-dialog-shell {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  place-items: center;
+  background: transparent;
+}
+.project-screenshot-dialog-stage {
+  position: static;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 64px 88px;
+  overflow: hidden;
+  background: transparent;
+}
+.project-screenshot-dialog-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 176px);
+  max-height: calc(100dvh - 112px);
+  object-fit: contain;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48);
+  animation: screenshot-image-enter 360ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@keyframes screenshot-image-enter {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+.project-screenshot-dialog .project-screenshot-close {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-color: rgba(243, 245, 242, .35);
+  background: rgba(16, 24, 32, .72);
+  color: #f3f5f2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.project-screenshot-dialog .project-screenshot-nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-color: rgba(243, 245, 242, .35);
+  background: rgba(16, 24, 32, .72);
+  color: #f3f5f2;
+  transform: translateY(-50%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.project-screenshot-dialog .project-screenshot-nav:first-child { left: 24px; }
+.project-screenshot-dialog .project-screenshot-nav:last-child { right: 24px; }
+.project-screenshot-dialog .project-screenshot-viewer-count {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  padding: 7px 11px;
+  border: 1px solid rgba(243, 245, 242, .2);
+  border-radius: 999px;
+  background: rgba(16, 24, 32, .72);
+  color: #f3f5f2;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .08em;
+  transform: translateX(-50%);
+}
+.project-screenshot-dialog :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .project-screenshot-dialog-stage { padding: 62px 52px; }
+  .project-screenshot-dialog-stage img {
+    max-width: calc(100vw - 104px);
+    max-height: calc(100dvh - 124px);
+  }
+  .project-screenshot-dialog .project-screenshot-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+  .project-screenshot-dialog .project-screenshot-nav {
+    width: 36px;
+    height: 36px;
+  }
+  .project-screenshot-dialog .project-screenshot-nav:first-child { left: 7px; }
+  .project-screenshot-dialog .project-screenshot-nav:last-child { right: 7px; }
+  .project-screenshot-dialog .project-screenshot-viewer-count { bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-screenshot-dialog-stage img { animation: none; }
+}
