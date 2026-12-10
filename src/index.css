@@ -950,6 +950,26 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 .project-card .text-link { transition: color .2s ease, transform .2s ease; }
 .project-card .text-link:hover { transform: translateY(-1px); }
 
+
+/* Keep the hero screenshot caption deliberately compact. */
+.project-detail-visual figcaption {
+  font-size: 9px !important;
+  line-height: 1.35;
+  letter-spacing: .07em;
+}
+.project-detail-visual .project-browser-bar {
+  min-height: 32px;
+  margin-bottom: 9px;
+  border-radius: 8px;
+}
+.project-detail-visual .project-browser-label {
+  font-size: 9px !important;
+}
+@media (max-width: 700px) {
+  .project-detail-visual figcaption { font-size: 8px !important; }
+  .project-detail-visual .project-browser-bar { min-height: 28px; margin-bottom: 7px; }
+  .project-detail-visual .project-browser-label { font-size: 8px !important; }
+}
 /* Case-study hero captures also keep their original width-to-height ratio. */
 .project-detail-visual {
   min-width: 0;
