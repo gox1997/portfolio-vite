@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 
 const EMAIL = "goran.skaljac97@gmail.com";
+const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
@@ -38,14 +39,14 @@ const Contact = () => {
             <h2 className="max-w-[760px] font-[var(--display)] text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[.98] tracking-[-.07em]">Have a good problem to solve?</h2>
             <p className="mt-6 max-w-lg text-base leading-8 text-[var(--muted)]">I&apos;m open to opportunities where I can contribute, keep learning and build thoughtful software with a team.</p>
           </div>
-          <a href="mailto:goran.skaljac97@gmail.com?subject=Let%27s%20talk%20about%20a%20project" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[var(--accent)] px-6 text-sm font-bold text-[var(--on-accent)] transition-transform hover:-translate-y-1 hover:bg-[var(--accent-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">
+          <a href={`${GMAIL_COMPOSE}&su=${encodeURIComponent("Let's talk about a project")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[var(--accent)] px-6 text-sm font-bold text-[var(--on-accent)] transition-transform hover:-translate-y-1 hover:bg-[var(--accent-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">
             <FiMail aria-hidden="true" /> Start a conversation <FiArrowUpRight aria-hidden="true" />
           </a>
         </div>
 
         <div className="mt-20 flex flex-col gap-5 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`mailto:${EMAIL}`} className="text-sm text-[var(--ink)] hover:text-[var(--accent)] hover:underline">{EMAIL}</a>
+            <a href={GMAIL_COMPOSE} target="_blank" rel="noopener noreferrer" className="text-sm text-[var(--ink)] hover:text-[var(--accent)] hover:underline">{EMAIL}</a>
             <button type="button" onClick={copyEmail} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[var(--line)] px-3 text-xs text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]" aria-label="Copy email address">
               {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
               {copied ? "Copied" : "Copy email"}
