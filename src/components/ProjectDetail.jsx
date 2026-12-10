@@ -336,11 +336,13 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
     const stageBounds = stage.getBoundingClientRect();
     const x = Math.min(bounds.width, Math.max(0, event.clientX - bounds.left));
     const y = Math.min(bounds.height, Math.max(0, event.clientY - bounds.top));
+    const magnification = 2.2;
+    const lensSize = 220;
     setMagnifier({
       left: event.clientX - stageBounds.left,
       top: event.clientY - stageBounds.top,
-      backgroundPosition: `${(x / bounds.width) * 100}% ${(y / bounds.height) * 100}%`,
-      backgroundSize: "220% auto",
+      backgroundPosition: `${lensSize / 2 - x * magnification}px ${lensSize / 2 - y * magnification}px`,
+      backgroundSize: `${bounds.width * magnification}px ${bounds.height * magnification}px`,
     });
   };
 
