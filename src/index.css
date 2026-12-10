@@ -1302,3 +1302,37 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
     max-height: calc(100dvh - 124px);
   }
 }
+
+
+/* Refined image-only zoom: a restrained scale transition on the image, never the dialog shell. */
+.project-screenshot-dialog[open] {
+  animation: screenshot-viewer-fade 220ms ease-out both;
+}
+.project-screenshot-dialog::backdrop {
+  animation: screenshot-backdrop-fade 360ms ease-out both;
+}
+.project-screenshot-dialog-stage img {
+  animation: screenshot-image-zoom 460ms cubic-bezier(.16, 1, .3, 1) both !important;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+@keyframes screenshot-viewer-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes screenshot-backdrop-fade {
+  from { background: rgba(3, 8, 12, 0); }
+  to { background: rgba(3, 8, 12, .82); }
+}
+@keyframes screenshot-image-zoom {
+  from { opacity: .72; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-screenshot-dialog[open],
+  .project-screenshot-dialog::backdrop,
+  .project-screenshot-dialog-stage img {
+    animation: none !important;
+    will-change: auto;
+  }
+}
