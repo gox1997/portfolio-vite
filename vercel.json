@@ -2,6 +2,22 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/projects/property-booking-manager",
+      "destination": "/projects/property-booking-manager/index.html"
+    },
+    {
+      "source": "/projects/chat-application",
+      "destination": "/projects/chat-application/index.html"
+    },
+    {
+      "source": "/projects/e-commerce-interface",
+      "destination": "/projects/e-commerce-interface/index.html"
+    },
+    {
+      "source": "/projects/weather-dashboard",
+      "destination": "/projects/weather-dashboard/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
