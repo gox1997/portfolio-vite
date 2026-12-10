@@ -8,7 +8,7 @@ const projects = [
         title: "Property Booking Manager",
         description:
             "A full-stack property-management application built with Next.js, TypeScript and Supabase. It brings property, guest and booking workflows together with authenticated access and database-enforced booking integrity.",
-        img: "/assets/promanage.png",
+        img: "/assets/promanage.avif",
         techStack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
         liveUrl: "https://property-booking-manager.vercel.app/",
         repoUrl: "https://github.com/gox1997/property-booking-manager",
@@ -21,7 +21,7 @@ const projects = [
         title: "Chat App",
         description:
             "A browser-based messaging project exploring real-time communication and a responsive chat interface with Scaledrone.",
-        img: "/assets/scaledrone.png",
+        img: "/assets/scaledrone.avif",
         techStack: ["Next.js", "React", "Scaledrone", "CSS Modules"],
         liveUrl: "https://chat-app-scaledrone-six.vercel.app/",
         repoUrl: "https://github.com/gox1997/chat-app-scaledrone",
@@ -33,7 +33,7 @@ const projects = [
         title: "E-commerce Interface",
         description:
             "A responsive storefront concept focused on product discovery, clear page structure and core shopping interactions.",
-        img: "/assets/shop-screenshot.png",
+        img: "/assets/shop-screenshot.avif",
         techStack: ["React", "Vite", "Tailwind CSS"],
         liveUrl: "https://ecommerce-app-virid-two.vercel.app/",
         repoUrl: "https://github.com/gox1997/ecommerce-app",
@@ -45,7 +45,7 @@ const projects = [
         title: "Weather Dashboard",
         description:
             "A compact weather application that connects a clean interface with live forecast information.",
-        img: "/assets/weather-app_screenshot.png",
+        img: "/assets/weather-app_screenshot.avif",
         techStack: ["React", "Vite", "JavaScript"],
         liveUrl:
             "https://weather-app-git-main-goranskaljac97gmailcoms-projects.vercel.app/",
