@@ -1284,7 +1284,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   object-fit: contain;
   pointer-events: auto;
   animation: none !important;
-  transform: none !important;
+  /* Let the image-only keyframes control transform during the entrance. */
 }
 .project-screenshot-dialog .project-screenshot-close,
 .project-screenshot-dialog .project-screenshot-nav {
