@@ -8,6 +8,12 @@ const ProjectItem = ({ number, slug, category, title, description, img, techStac
       className="project-card-visual group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
       aria-label={`Read the ${title} project case study`}
     >
+      <div className="project-browser-bar" aria-hidden="true">
+        <span className="project-browser-dot" />
+        <span className="project-browser-dot" />
+        <span className="project-browser-dot" />
+        <span className="project-browser-label">{title} / interface preview</span>
+      </div>
       <div className="project-card-image">
         <img src={img} alt={`${title} project interface screenshot`} loading="lazy" decoding="async" />
       </div>
