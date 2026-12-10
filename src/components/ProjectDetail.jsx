@@ -423,6 +423,12 @@ function ProjectDetail({ slug }) {
             </div>
           </div>
           <figure className="project-detail-visual">
+            <div className="project-browser-bar" aria-hidden="true">
+              <span className="project-browser-dot" />
+              <span className="project-browser-dot" />
+              <span className="project-browser-dot" />
+              <span className="project-browser-label">Actual project interface</span>
+            </div>
             <img src={project.image} alt={project.imageAlt} />
             <figcaption><span>Actual project interface</span><span>{project.platform}</span></figcaption>
           </figure>
