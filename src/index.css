@@ -1066,12 +1066,14 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   mix-blend-mode: normal;
   animation: none;
 }
+/* The dialog frame fades in; only the screenshot participates in the shared zoom. */
 .project-screenshot-dialog[open] {
-  animation: screenshot-dialog-enter 260ms cubic-bezier(.2, .75, .25, 1) both;
+  animation: screenshot-dialog-enter 180ms ease-out both;
+  transform: none;
 }
 @keyframes screenshot-dialog-enter {
-  from { opacity: 0; transform: scale(.975) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (max-width: 700px) {
   .project-card-visual, .project-detail-visual { padding: 8px; border-radius: 15px; }
@@ -1090,27 +1092,15 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   .project-screenshot-dialog-stage img { max-height: calc(96dvh - 175px); }
   .project-screenshot-dialog-footer p { font-size: 12px; }
   ::view-transition-group(screenshot-zoom) { animation-duration: 320ms; }
-  .project-screenshot-dialog[open] { animation-duration: 220ms; }
 }
 @media (hover: none) {
   .project-screenshot-zoom { opacity: 1; transform: none; }
 }
 
-/* On narrow phones, keep the shared zoom transition on the image only.
-   The viewer itself fades in without scaling its frame or surrounding UI. */
-@media (max-width: 425px) {
-  .project-screenshot-dialog[open] {
-    animation: screenshot-dialog-mobile-enter 180ms ease-out both;
-    transform: none;
-  }
-  @keyframes screenshot-dialog-mobile-enter {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  ::view-transition-group(screenshot-zoom) {
-    animation-duration: 280ms;
-    animation-timing-function: cubic-bezier(.2, .75, .25, 1);
-  }
+/* Keep the image transition smooth at every viewport width. */
+::view-transition-group(screenshot-zoom) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.2, .75, .25, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   .project-card-visual, .project-detail-visual, .project-screenshot-trigger .project-screenshot-image img,
