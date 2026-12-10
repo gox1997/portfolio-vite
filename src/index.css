@@ -1338,3 +1338,31 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 }
 
 
+
+
+/* Desktop-only cursor-follow magnifier: magnifies the screenshot itself, not the viewer shell. */
+.project-screenshot-magnifier {
+  position: absolute;
+  z-index: 5;
+  width: 220px;
+  height: 220px;
+  border: 2px solid rgba(198, 243, 106, .9);
+  border-radius: 50%;
+  background-color: #101820;
+  background-repeat: no-repeat;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .48), 0 0 0 5px rgba(16, 24, 32, .42);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: screenshot-magnifier-in 140ms ease-out both;
+}
+@keyframes screenshot-magnifier-in {
+  from { opacity: 0; scale: .88; }
+  to { opacity: 1; scale: 1; }
+}
+@media (max-width: 700px), (hover: none) {
+  .project-screenshot-magnifier { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-screenshot-magnifier { animation: none; }
+}
+
