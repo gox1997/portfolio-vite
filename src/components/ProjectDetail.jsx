@@ -416,7 +416,6 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
           <span className="project-screenshot-viewer-count" aria-live="polite" aria-atomic="true">
             {String(activeIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}
           </span>
-          <span className="project-screenshot-gesture-hint" aria-hidden="true">Pinch to zoom · Drag to pan · Swipe to navigate</span>
         </div>
       </dialog>
     </>
