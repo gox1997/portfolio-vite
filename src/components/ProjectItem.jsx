@@ -12,7 +12,7 @@ const ProjectItem = ({ number, slug, category, title, description, img, techStac
         <span className="project-browser-dot" />
         <span className="project-browser-dot" />
         <span className="project-browser-dot" />
-        <span className="project-browser-label">{title} / interface preview</span>
+        <span className="project-browser-label">{title}</span>
       </div>
       <div className="project-card-image">
         <img src={img} alt={`${title} project interface screenshot`} loading="lazy" decoding="async" />
