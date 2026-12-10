@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -211,64 +210,18 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [viewerOpen, setViewerOpen] = useState(false);
   const activeScreenshot = screenshots[activeIndex];
-
-  const supportsViewTransition = () =>
-    typeof document.startViewTransition === "function" &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const openViewer = (index, event) => {
     const dialog = dialogRef.current;
-    const sourceImage = event.currentTarget.querySelector("img");
-    if (!dialog || !sourceImage) return;
-
+    if (!dialog || dialog.open) return;
     triggerRef.current = event.currentTarget;
-
-    if (supportsViewTransition()) {
-      sourceImage.style.viewTransitionName = "screenshot-zoom";
-      const transition = document.startViewTransition(() => {
-        flushSync(() => {
-          setActiveIndex(index);
-          setViewerOpen(true);
-        });
-        dialog.showModal();
-        sourceImage.style.viewTransitionName = "none";
-      });
-      transition.finished.finally(() => {
-        sourceImage.style.viewTransitionName = "";
-      });
-      return;
-    }
-
-    flushSync(() => {
-      setActiveIndex(index);
-      setViewerOpen(true);
-    });
+    setActiveIndex(index);
     dialog.showModal();
   };
 
   const closeViewer = () => {
-    const dialog = dialogRef.current;
-    if (!dialog?.open) return;
-
-    const sourceImage = triggerRef.current?.querySelector("img");
-    const viewerImage = dialog.querySelector(".project-screenshot-dialog-stage img");
-
-    if (supportsViewTransition() && sourceImage && viewerImage) {
-      const transition = document.startViewTransition(() => {
-        dialog.close();
-        flushSync(() => setViewerOpen(false));
-        sourceImage.style.viewTransitionName = "screenshot-zoom";
-      });
-      transition.finished.finally(() => {
-        sourceImage.style.viewTransitionName = "";
-      });
-      return;
-    }
-
-    dialog.close();
-    setViewerOpen(false);
+    if (dialogRef.current?.open) dialogRef.current.close();
   };
 
   const showPrevious = () => {
@@ -322,25 +275,15 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
         className="project-screenshot-dialog"
         aria-label={`${projectTitle} screenshot viewer`}
         onKeyDown={handleViewerKeyDown}
-        onCancel={(event) => {
-          event.preventDefault();
-          closeViewer();
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeViewer();
         }}
-        onClose={() => {
-          setViewerOpen(false);
-          triggerRef.current?.focus();
-        }}
+        onClose={() => triggerRef.current?.focus()}
       >
         <div className="project-screenshot-dialog-shell">
-          <header className="project-screenshot-dialog-header">
-            <div>
-              <p className="case-study-label">{projectTitle}</p>
-              <h2>{activeScreenshot.title}</h2>
-            </div>
-            <button type="button" className="project-screenshot-close" onClick={closeViewer} aria-label="Close image viewer">
-              <FiX aria-hidden="true" />
-            </button>
-          </header>
+          <button type="button" className="project-screenshot-close" onClick={closeViewer} aria-label="Close image viewer">
+            <FiX aria-hidden="true" />
+          </button>
           <div className="project-screenshot-dialog-stage">
             <button type="button" className="project-screenshot-nav" onClick={showPrevious} aria-label="Previous screenshot">
               <FiChevronLeft aria-hidden="true" />
@@ -349,16 +292,14 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
               key={activeScreenshot.src}
               src={activeScreenshot.src}
               alt={activeScreenshot.alt}
-              style={viewerOpen ? { viewTransitionName: "screenshot-zoom" } : undefined}
             />
             <button type="button" className="project-screenshot-nav" onClick={showNext} aria-label="Next screenshot">
               <FiChevronRight aria-hidden="true" />
             </button>
           </div>
-          <footer className="project-screenshot-dialog-footer">
-            <p>{activeScreenshot.detail}</p>
-            <span aria-live="polite" aria-atomic="true">{String(activeIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}</span>
-          </footer>
+          <span className="project-screenshot-viewer-count" aria-live="polite" aria-atomic="true">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}
+          </span>
         </div>
       </dialog>
     </>
