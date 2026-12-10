@@ -1366,3 +1366,27 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   .project-screenshot-magnifier { animation: none; }
 }
 
+
+
+
+/* Preserve custom touch gestures without displaying any gesture hint. */
+.project-screenshot-dialog-stage {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.project-screenshot-dialog-stage img {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: zoom-in;
+}
+.project-screenshot-dialog-stage img[style*="scale(1."] {
+  cursor: grab;
+}
+@media (max-width: 700px) {
+  .project-screenshot-dialog-stage { padding: 62px 38px; }
+  .project-screenshot-dialog-stage img {
+    max-width: calc(100vw - 76px);
+    max-height: calc(100dvh - 124px);
+  }
+}
