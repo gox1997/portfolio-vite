@@ -1253,3 +1253,52 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 @media (prefers-reduced-motion: reduce) {
   .project-screenshot-dialog-stage img { animation: none; }
 }
+
+
+/* Screenshot viewer corrective layer: closed means hidden; only the image and controls receive pointer input. */
+.project-screenshot-dialog:not([open]) {
+  display: none !important;
+}
+.project-screenshot-dialog[open] {
+  display: grid;
+  z-index: auto;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.project-screenshot-dialog::backdrop {
+  background: rgba(3, 8, 12, .82);
+  -webkit-backdrop-filter: blur(32px) saturate(125%) brightness(.34);
+  backdrop-filter: blur(32px) saturate(125%) brightness(.34);
+}
+.project-screenshot-dialog-shell {
+  pointer-events: none;
+}
+.project-screenshot-dialog-stage {
+  pointer-events: none;
+}
+.project-screenshot-dialog-stage img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 176px);
+  max-height: calc(100dvh - 112px);
+  object-fit: contain;
+  pointer-events: auto;
+  animation: none !important;
+  transform: none !important;
+}
+.project-screenshot-dialog .project-screenshot-close,
+.project-screenshot-dialog .project-screenshot-nav {
+  pointer-events: auto;
+  z-index: 10;
+  cursor: pointer;
+}
+.project-screenshot-dialog .project-screenshot-viewer-count {
+  pointer-events: none;
+  z-index: 10;
+}
+@media (max-width: 700px) {
+  .project-screenshot-dialog-stage img {
+    max-width: calc(100vw - 104px);
+    max-height: calc(100dvh - 124px);
+  }
+}
