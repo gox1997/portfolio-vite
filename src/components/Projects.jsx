@@ -59,7 +59,7 @@ const Projects = () => (
         <p className="section-copy max-w-[390px] md:pb-1">Personal projects that put modern web technologies into practice. Open a project to explore its scope, implementation and technical decisions.</p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => <ProjectItem key={project.number} {...project} />)}
       </div>
     </div>
