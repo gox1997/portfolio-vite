@@ -340,7 +340,7 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
       left: event.clientX - stageBounds.left,
       top: event.clientY - stageBounds.top,
       backgroundPosition: `${(x / bounds.width) * 100}% ${(y / bounds.height) * 100}%`,
-      backgroundSize: "220% 220%",
+      backgroundSize: "220% auto",
     });
   };
 
