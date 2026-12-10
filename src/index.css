@@ -852,33 +852,224 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 }
 
 
-/* Consistent browser-framed project previews. All captures remain fully visible. */
-.project-card-visual{display:block;min-width:0;padding:12px;overflow:hidden;border:1px solid rgba(167,181,189,.22);border-radius:18px;background:#192832;box-shadow:0 18px 48px rgba(0,0,0,.2);transition:transform 280ms cubic-bezier(.2,.75,.25,1),border-color 280ms ease,box-shadow 280ms ease}
-.project-card-visual:hover{transform:translateY(-3px);border-color:rgba(198,243,106,.42);box-shadow:0 24px 58px rgba(0,0,0,.28)}
-.project-browser-bar{display:flex;min-height:36px;align-items:center;gap:7px;padding:0 11px;border:1px solid rgba(167,181,189,.12);border-bottom:0;border-radius:9px 9px 0 0;background:#111c24}
-.project-browser-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#657780}
-.project-browser-label{min-width:0;margin-left:8px;overflow:hidden;color:#a7b5bd;font:500 10px/1.2 var(--mono);letter-spacing:.06em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
-.project-card-image{display:flex;width:100%;aspect-ratio:16/10;min-width:0;align-items:center;justify-content:center;overflow:hidden;padding:12px;border:1px solid rgba(167,181,189,.12);border-radius:0 0 9px 9px;background:#22323c}
-.project-card-image img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;border:0;border-radius:6px;object-fit:contain;object-position:center;transform:scale(1);transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
-.project-card-visual:hover .project-card-image img{transform:scale(1.012)}
-.project-card-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 1px;color:var(--muted);font:500 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.project-card-caption>span:last-child{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
-.project-card .eyebrow{color:var(--accent)}.project-card h3{letter-spacing:-.045em}
-.project-card ul li{padding:7px 11px;border:1px solid var(--line);background:var(--surface);border-radius:999px}
-.project-card .technology-chip{min-height:29px;padding:6px 10px;font-size:12px}
-.project-card .technology-chip-icon{width:12px;height:12px;flex-basis:12px}
-.project-card .text-link{transition:color .2s ease,transform .2s ease}.project-card .text-link:hover{transform:translateY(-1px)}
-.project-detail-visual{min-width:0;margin:0;padding:12px;overflow:hidden;border:1px solid rgba(167,181,189,.22);border-radius:18px;background:#192832;box-shadow:0 18px 48px rgba(0,0,0,.2)}
-.project-detail-visual img{display:block;width:100%;height:auto;max-height:none;border:0;border-radius:6px;object-fit:contain;object-position:center}
-.project-detail-visual figcaption{padding:12px 2px 1px}
-.site-shell .project-screenshot-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#192832}
-.site-shell .project-screenshot-trigger{display:block;width:100%;padding:12px;overflow:hidden;border:0;background:transparent;cursor:zoom-in}
-.project-screenshot-trigger .project-screenshot-image{display:flex;aspect-ratio:16/10;min-height:0;align-items:center;justify-content:center;overflow:hidden;padding:12px;border-radius:6px;background:#22323c}
-.project-screenshot-trigger .project-screenshot-image img{display:block;width:100%;height:100%;max-height:100%;border:0;border-radius:5px;object-fit:contain;object-position:center;transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
-.project-screenshot-trigger:hover .project-screenshot-image img,.project-screenshot-trigger:focus-visible .project-screenshot-image img{transform:scale(1.012)}
-.project-screenshot-card figcaption{border-top:1px solid rgba(167,181,189,.12)}
-.project-screenshot-dialog::backdrop{background:rgba(3,8,12,.68);-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%)}
-.project-screenshot-dialog-stage img{border:0;border-radius:6px;background:#f3f5f2}
-@media(max-width:700px){.project-card-visual,.project-detail-visual{padding:8px;border-radius:15px}.project-browser-bar{min-height:30px}.project-card-image{padding:8px}.project-card-caption{font-size:12px}.project-card-content{gap:12px}.site-shell .project-screenshot-trigger{padding:8px}.project-screenshot-trigger .project-screenshot-image{padding:7px}.project-screenshot-zoom{right:10px;bottom:10px;opacity:1;transform:none}.project-screenshot-dialog{width:calc(100vw - 16px);max-height:96dvh;border-radius:16px}.project-screenshot-dialog-shell{max-height:96dvh}.project-screenshot-dialog-header,.project-screenshot-dialog-footer{padding:13px 14px}.project-screenshot-dialog-stage{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;padding:10px 7px}.project-screenshot-nav,.project-screenshot-close{width:36px;height:36px;flex-basis:36px}.project-screenshot-dialog-stage img{max-height:calc(96dvh - 175px)}.project-screenshot-dialog-footer p{font-size:12px}}
-@media(hover:none){.project-screenshot-zoom{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.project-card-visual,.project-card-image img,.project-detail-visual,.project-screenshot-trigger .project-screenshot-image img{transition:none}::view-transition-group(screenshot-zoom){animation-duration:1ms}.project-screenshot-dialog[open]{animation:none}}
+/* Browser-framed project previews: preserve each screenshot's natural aspect ratio. */
+.project-card-visual {
+  display: block;
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 181, 189, .22);
+  border-radius: 18px;
+  background: #192832;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+  transition: transform 280ms cubic-bezier(.2, .75, .25, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+.project-card-visual:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 243, 106, .42);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .28);
+}
+.project-browser-bar {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid rgba(167, 181, 189, .12);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: #111c24;
+}
+.project-browser-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+}
+.project-browser-dot:nth-child(1) { background: #ff5f57; }
+.project-browser-dot:nth-child(2) { background: #febc2e; }
+.project-browser-dot:nth-child(3) { background: #28c840; }
+.project-browser-label {
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  color: #a7b5bd;
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: .06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.project-card-image {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid rgba(167, 181, 189, .12);
+  border-radius: 0 0 9px 9px;
+  background: #22323c;
+}
+.project-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 6px;
+  object-fit: unset;
+  object-position: center;
+}
+.project-card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px 1px;
+  color: var(--muted);
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.project-card-caption > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+}
+.project-card .eyebrow { color: var(--accent); }
+.project-card h3 { letter-spacing: -.045em; }
+.project-card ul li {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+}
+.project-card .technology-chip { min-height: 29px; padding: 6px 10px; font-size: 12px; }
+.project-card .technology-chip-icon { width: 12px; height: 12px; flex-basis: 12px; }
+.project-card .text-link { transition: color .2s ease, transform .2s ease; }
+.project-card .text-link:hover { transform: translateY(-1px); }
+
+/* Case-study hero captures also keep their original width-to-height ratio. */
+.project-detail-visual {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  overflow: visible;
+  border: 1px solid rgba(167, 181, 189, .22);
+  border-radius: 18px;
+  background: #192832;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+.project-detail-visual:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 243, 106, .42);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .28);
+}
+.project-detail-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 6px;
+  object-fit: unset;
+  object-position: center;
+}
+.project-detail-visual figcaption { padding: 12px 2px 1px; }
+
+/* Real product screenshots use intrinsic sizing; no fixed-ratio crop windows. */
+.site-shell .project-screenshot-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #192832;
+}
+.site-shell .project-screenshot-trigger {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.project-screenshot-trigger .project-screenshot-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 9px;
+  overflow: visible;
+  border-radius: 6px;
+  background: #22323c;
+}
+.project-screenshot-trigger .project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 6px;
+  object-fit: unset;
+  object-position: top center;
+}
+.project-screenshot-card figcaption { border-top: 1px solid rgba(167, 181, 189, .12); }
+.project-screenshot-dialog::backdrop {
+  background: rgba(3, 8, 12, .68);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%);
+}
+.project-screenshot-dialog-stage img {
+  border: 0;
+  border-radius: 6px;
+  background: #f3f5f2;
+}
+::view-transition-group(screenshot-zoom) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.2, .75, .25, 1);
+}
+::view-transition-old(screenshot-zoom),
+::view-transition-new(screenshot-zoom) {
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  animation: none;
+}
+.project-screenshot-dialog[open] {
+  animation: screenshot-dialog-enter 260ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@keyframes screenshot-dialog-enter {
+  from { opacity: 0; transform: scale(.975) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (max-width: 700px) {
+  .project-card-visual, .project-detail-visual { padding: 8px; border-radius: 15px; }
+  .project-browser-bar { min-height: 30px; }
+  .project-card-image { padding: 7px; }
+  .project-card-caption { font-size: 12px; }
+  .project-card-content { gap: 12px; }
+  .site-shell .project-screenshot-trigger { padding: 8px; }
+  .project-screenshot-trigger .project-screenshot-image { padding: 7px; }
+  .project-screenshot-zoom { right: 10px; bottom: 10px; opacity: 1; transform: none; }
+  .project-screenshot-dialog { width: calc(100vw - 16px); max-height: 96dvh; border-radius: 16px; }
+  .project-screenshot-dialog-shell { max-height: 96dvh; }
+  .project-screenshot-dialog-header, .project-screenshot-dialog-footer { padding: 13px 14px; }
+  .project-screenshot-dialog-stage { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 5px; padding: 10px 7px; }
+  .project-screenshot-nav, .project-screenshot-close { width: 36px; height: 36px; flex-basis: 36px; }
+  .project-screenshot-dialog-stage img { max-height: calc(96dvh - 175px); }
+  .project-screenshot-dialog-footer p { font-size: 12px; }
+  ::view-transition-group(screenshot-zoom) { animation-duration: 320ms; }
+  .project-screenshot-dialog[open] { animation-duration: 220ms; }
+}
+@media (hover: none) {
+  .project-screenshot-zoom { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card-visual, .project-detail-visual, .project-screenshot-trigger .project-screenshot-image img,
+  .project-screenshot-zoom, .project-screenshot-close, .project-screenshot-nav { transition: none; }
+  ::view-transition-group(screenshot-zoom) { animation-duration: 1ms; }
+  .project-screenshot-dialog[open] { animation: none; }
+}
