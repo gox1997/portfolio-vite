@@ -2,21 +2,22 @@ import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { TechnologyIcon } from "./TechnologyIcon";
 
 const ProjectItem = ({ number, slug, category, title, description, img, techStack, liveUrl, repoUrl, featured = false }) => (
-  <article className={`project-card ${featured ? "md:col-span-2" : ""}`}>
-    <a href={`/projects/${slug}`} className="project-card-visual group relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" aria-label={`Read the ${title} project case study`}>
-      <div className="project-card-browser" aria-hidden="true">
-        <span className="project-browser-dots"><i /><i /><i /></span>
-        <span className="project-browser-address">Project preview / {title}</span>
-        <span className="project-browser-indicator">VIEW CASE STUDY</span>
-      </div>
-      <div className={`project-card-image ${featured ? "project-card-image-featured" : ""}`}>
+  <article className={`project-card ${featured ? "project-card-featured md:col-span-2" : ""}`}>
+    <a
+      href={`/projects/${slug}`}
+      className="project-card-visual group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+      aria-label={`Read the ${title} project case study`}
+    >
+      <div className="project-card-image">
         <img src={img} alt={`${title} project interface screenshot`} loading="lazy" decoding="async" />
       </div>
-      <span className="project-card-number">{number} / 04</span>
-      <span className="project-card-open"><FiArrowUpRight size={20} aria-hidden="true" /></span>
+      <div className="project-card-caption">
+        <span>{number} / 04</span>
+        <span>Explore case study <FiArrowUpRight aria-hidden="true" /></span>
+      </div>
     </a>
 
-    <div className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
+    <div className="project-card-content flex flex-col gap-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="max-w-[520px]">
         <p className="eyebrow">{category}</p>
         <h3 className="mt-2 font-[var(--display)] text-2xl font-bold tracking-[-.04em] text-[var(--ink)]">{title}</h3>
