@@ -1,42 +1,46 @@
-const ProjectItem = ({ img, title, description, techStack }) => {
-    return (
-        <div className="relative group cursor-pointer overflow-hidden rounded-2xl">
-            {/* Background Image with Overlay */}
-            <div className="relative h-64 overflow-hidden">
-                <img
-                    src={img}
-                    alt={title}
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            </div>
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { TechnologyIcon } from "./TechnologyIcon";
 
-            {/* Content */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform transition-all duration-500 group-hover:translate-y-0 translate-y-2">
-                <h3 className="text-xl font-bold mb-2">{title}</h3>
-                <p className="text-white text-sm mb-4">{description}</p>
+const ProjectItem = ({ number, slug, category, title, description, img, techStack, liveUrl, repoUrl, featured = false }) => (
+  <article className={`project-card ${featured ? "project-card-featured md:col-span-2 lg:col-span-3" : ""}`}>
+    <a
+      href={`/projects/${slug}`}
+      className="project-card-visual group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+      aria-label={`Read the ${title} project case study`}
+    >
+      <div className="project-browser-bar" aria-hidden="true">
+        <span className="project-browser-dot" />
+        <span className="project-browser-dot" />
+        <span className="project-browser-dot" />
+        <span className="project-browser-label">{title}</span>
+      </div>
+      <div className="project-card-image">
+        <img src={img} alt={`${title} project interface screenshot`} loading="lazy" decoding="async" />
+      </div>
+      <div className="project-card-caption">
+        <span>{number} / 04</span>
+        <span>Explore case study <FiArrowUpRight aria-hidden="true" /></span>
+      </div>
+    </a>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                    {techStack.map((tech, index) => (
-                        <span
-                            key={index}
-                            className="px-2 py-1 bg-blue-500/20 backdrop-blur-sm rounded-full text-xs border border-blue-400/30"
-                        >
-                            {tech}
-                        </span>
-                    ))}
-                </div>
-                {/* CTA Button */}
-                <button className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg py-3 px-4 text-sm font-medium hover:bg-white/20 transition-all duration-300 transform group-hover:scale-105">
-                    View Project →
-                </button>
-            </div>
-
-            {/* Hover Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        </div>
-    );
-};
+    <div className="project-card-content flex flex-col gap-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="max-w-[520px]">
+        <p className="eyebrow">{category}</p>
+        <h3 className="mt-2 font-[var(--display)] text-2xl font-bold tracking-[-.04em] text-[var(--ink)]">{title}</h3>
+        <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{description}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
+          {techStack.map((tech) => <li key={tech} className="technology-chip"><TechnologyIcon name={tech} className="technology-chip-icon" /><span>{tech}</span></li>)}
+        </ul>
+        <a href={`/projects/${slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)] hover:text-[var(--accent-strong)]">
+          Read project breakdown <FiArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+      <div className="flex shrink-0 items-center gap-4 pt-1">
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`View ${title} source code on GitHub`}><FiGithub aria-hidden="true" /> Code</a>
+        <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Live <FiArrowUpRight aria-hidden="true" /></a>
+      </div>
+    </div>
+  </article>
+);
 
 export default ProjectItem;

@@ -1,132 +1,76 @@
-import { FaFacebookF, FaLinkedin, FaGithub } from "react-icons/fa";
-import { AiOutlineMail } from "react-icons/ai";
+import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+
+const EMAIL = "goran.skaljac97@gmail.com";
 
 const Contact = () => {
-    return (
-        <div
-            id="contact"
-            className="flex items-center justify-center min-h-screen py-16"
-        >
-            <div className="grid grid-cols-1 sm:grid-cols-2 items-start gap-6 md:gap-12 p-4 sm:p-8 mt-10 mx-auto w-full max-w-4xl bg-white shadow-lg rounded-md font-sans">
-                <div>
-                    <h1 className="text-[#001b5e] text-3xl font-bold">
-                        Let&apos;s Talk
-                    </h1>
-                    <p className="text-sm sm:text-xl text-gray-500 mt-4 ">
-                        Ready to bring your ideas to life? Whether you have a
-                        project in mind, need a frontend developer, or just want
-                        to connect - I&apos;d love to hear from you. Let&apos;s
-                        discuss how we can work together to build something
-                        extraordinary.
-                    </p>
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef(null);
 
-                    <div className="mt-12">
-                        <h2 className="text-gray-800 text-base font-bold">
-                            Email
-                        </h2>
-                        <ul className="mt-4">
-                            <li className="flex items-center">
-                                <div className="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0">
-                                    <AiOutlineMail />
-                                </div>
-                                <a
-                                    href="mailto:goran.skaljac97@gmail.com"
-                                    className="text-[#007bff] text-sm ml-4 hover:underline"
-                                >
-                                    <small className="block">Mail</small>
-                                    <strong>goran.skaljac97@gmail.com</strong>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
-                    <div className="mt-12">
-                        <h2 className="text-gray-800 text-base font-bold">
-                            Socials
-                        </h2>
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = EMAIL;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        const successful = document.execCommand("copy");
+        document.body.removeChild(input);
+        if (!successful) throw new Error("Clipboard copy was unsuccessful");
+      }
 
-                        <ul className="flex mt-4 space-x-4">
-                            <li>
-                                <a
-                                    href="https://facebook.com/goran.skaljac.1"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Facebook Profile"
-                                    className="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:bg-blue-100 transition-colors"
-                                >
-                                    <FaFacebookF className="text-gray-700 hover:text-blue-600" />
-                                </a>
-                            </li>
+      window.clearTimeout(resetTimer.current);
+      setCopied(true);
+      resetTimer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
-                            {/* LinkedIn */}
-                            <li>
-                                <a
-                                    href="https://linkedin.com/in/goran-škaljac-0167432b4"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="LinkedIn Profile"
-                                    className="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:bg-blue-100 transition-colors"
-                                >
-                                    <FaLinkedin className="text-gray-700 hover:text-blue-600" />
-                                </a>
-                            </li>
-
-                            {/* GitHub */}
-                            <li>
-                                <a
-                                    href="https://github.com/gox1997"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub Profile"
-                                    className="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:bg-blue-100 transition-colors"
-                                >
-                                    <FaGithub className="text-gray-700 hover:text-gray-900" />
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <form
-                    action="https://getform.io/f/apjjdzma"
-                    method="POST"
-                    encType="multipart/form-data"
-                    className="ml-auto space-y-4"
-                >
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Name"
-                        className="w-full text-gray-800 rounded-md py-2.5 px-4 border text-sm outline-none focus:border-blue-500"
-                    />
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Email"
-                        className="w-full text-gray-800 rounded-md py-2.5 px-4 border text-sm outline-none focus:border-blue-500"
-                    />
-                    <input
-                        type="text"
-                        name="subject"
-                        placeholder="Subject"
-                        className="w-full text-gray-800 rounded-md py-2.5 px-4 border text-sm outline-none focus:border-blue-500"
-                    />
-                    <textarea
-                        placeholder="Message"
-                        name="message"
-                        rows="6"
-                        className="w-full text-gray-800 rounded-md px-4 border text-sm pt-2.5 outline-none focus:border-blue-500"
-                    ></textarea>
-                    <button
-                        type="submit"
-                        className="text-white bg-blue-500 hover:bg-blue-600 rounded-md text-sm px-4 py-2.5 w-full !mt-6"
-                    >
-                        Send
-                    </button>
-                </form>
-            </div>
+  return (
+    <section id="contact" className="section bg-[var(--surface)] text-[var(--ink)]">
+      <div className="container-wide">
+        <span className="section-kicker">The next chapter</span>
+        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <h2 className="max-w-[760px] font-[var(--display)] text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[.98] tracking-[-.07em]">Have a good problem to solve?</h2>
+            <p className="mt-6 max-w-lg text-base leading-8 text-[var(--muted)]">I&apos;m open to opportunities where I can contribute, keep learning and build thoughtful software with a team.</p>
+          </div>
+          <a href="mailto:goran.skaljac97@gmail.com?subject=Let%27s%20talk%20about%20a%20project" className="inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[var(--accent)] px-6 text-sm font-bold text-[var(--on-accent)] transition-transform hover:-translate-y-1 hover:bg-[var(--accent-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">
+            <FiMail aria-hidden="true" /> Start a conversation <FiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
-    );
+
+        <div className="mt-20 flex flex-col gap-5 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex min-h-9 items-center gap-2 rounded-full text-sm text-[var(--ink)] transition-colors duration-200 hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+              aria-live="polite"
+              aria-label={copied ? "Email address copied" : "Copy email address"}
+            >
+              <span className="transition-transform duration-200" aria-hidden="true">
+                {copied ? <FiCheck /> : <FiCopy />}
+              </span>
+              <span className="transition-opacity duration-200">{copied ? "Copied!" : EMAIL}</span>
+            </button>
+          </div>
+          <div className="flex items-center gap-6">
+            <a href="https://github.com/gox1997" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs text-[var(--muted)] hover:text-[var(--accent)]"><FiGithub aria-hidden="true" /> GitHub <FiArrowUpRight aria-hidden="true" /></a>
+            <a href="https://www.linkedin.com/in/goran-%C5%A1kaljac-0167432b4" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs text-[var(--muted)] hover:text-[var(--accent)]"><FiLinkedin aria-hidden="true" /> LinkedIn <FiArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Contact;

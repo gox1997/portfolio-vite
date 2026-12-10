@@ -1,115 +1,53 @@
-import React, { useState } from "react";
-import {
-    AiOutlineMenu,
-    AiOutlineHome,
-    AiOutlineProject,
-    AiOutlineMail,
-    AiOutlineClose,
-} from "react-icons/ai";
-import { BsPerson } from "react-icons/bs";
-import { FaCode } from "react-icons/fa";
+import { useState } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+
+const links = [
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Toolkit" },
+  { href: "/#background", label: "Background" },
+  { href: "/#contact", label: "Contact" },
+];
 
 const Sidenav = () => {
-    const [nav, setNav] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const closeMenu = () => setIsOpen(false);
 
-    const handleNav = () => {
-        setNav(!nav);
-    };
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]/80 bg-[rgba(16,24,32,0.88)] backdrop-blur-xl">
+      <nav className="container-wide flex h-14 items-center justify-between" aria-label="Main navigation">
+        <a href="/#main" onClick={closeMenu} className="group flex items-center gap-2.5" aria-label="Goran Škaljac, home">
+          <span className="flex h-7 w-7 items-center justify-center bg-[var(--accent)] font-[var(--display)] text-xs font-bold tracking-tight text-[var(--on-accent)]">GŠ</span>
+          <span className="font-[var(--display)] text-[13px] font-extrabold tracking-tight text-[var(--ink)]">GORAN ŠKALJAC<span className="text-[var(--accent)]">.</span></span>
+        </a>
 
-    return (
-        <div>
-            <AiOutlineMenu
-                onClick={handleNav}
-                className="md:hidden fixed top-4 right-4 z-50 cursor-pointer text-blue-200 w-10 h-10"
-            />
-            {nav && (
-                <div className="md:hidden fixed w-full h-screen bg-white/95 flex flex-col justify-center items-center z-50">
-                    <AiOutlineClose
-                        onClick={handleNav}
-                        className="absolute top-4 right-4 cursor-pointer w-10 h-10"
-                    />
-                    <a
-                        href="#main"
-                        onClick={handleNav}
-                        className="w-[90%] flex justify-center items-center rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-200"
-                    >
-                        <AiOutlineHome size={20} />
-                        <span className="pl-4">Home</span>
-                    </a>
-                    <a
-                        href="#projects"
-                        onClick={handleNav}
-                        className="w-[90%] flex justify-center items-center rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-200"
-                    >
-                        <AiOutlineProject size={20} />
-                        <span className="pl-4">Projects</span>
-                    </a>
-                    <a
-                        href="#skills"
-                        onClick={handleNav}
-                        className="w-[90%] flex justify-center items-center rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-200"
-                    >
-                        <FaCode size={20} />
-                        <span className="pl-4">Skills</span>
-                    </a>
-                    <a
-                        href="/pdfs/Resume_Goran_Skaljac.pdf"
-                        onClick={handleNav}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-[90%] flex justify-center items-center rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-200"
-                    >
-                        <BsPerson size={20} />
-                        <span className="pl-4">Resume</span>
-                    </a>
-                    <a
-                        href="#contact"
-                        onClick={handleNav}
-                        className="w-[90%] flex justify-center items-center rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-200"
-                    >
-                        <AiOutlineMail size={20} />
-                        <span className="pl-4">Contact</span>
-                    </a>
-                </div>
-            )}
-            <div className="hidden md:block fixed top-[25%] z-10">
-                <div className="flex flex-col">
-                    <a
-                        href="#main"
-                        className="rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-300"
-                    >
-                        <AiOutlineHome size={20} />
-                    </a>
-                    <a
-                        href="#projects"
-                        className="rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-300"
-                    >
-                        <AiOutlineProject size={20} />
-                    </a>
-                    <a
-                        href="#skills"
-                        className="rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-300"
-                    >
-                        <FaCode size={20} />
-                    </a>
-                    <a
-                        href="/pdfs/Resume_Goran_Skaljac.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-300"
-                    >
-                        <BsPerson size={20} />
-                    </a>
-                    <a
-                        href="#contact"
-                        className="rounded-full shadow-lg bg-gray-100 shadow-gray-400 m-2 p-4 cursor-pointer hover:scale-110 ease-in duration-300"
-                    >
-                        <AiOutlineMail size={20} />
-                    </a>
-                </div>
-            </div>
+        <div className="hidden items-center gap-7 md:flex">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]">{link.label}</a>
+          ))}
+          <a href="/pdfs/Resume-Goran-Skaljac.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border-b border-[var(--accent)] pb-0.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-strong)]">
+            Résumé <FiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
-    );
+
+        <button type="button" className="inline-flex h-9 w-9 items-center justify-center border border-[var(--line)] text-lg text-[var(--ink)] md:hidden" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close navigation" : "Open navigation"}>
+          {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+        </button>
+      </nav>
+
+      {isOpen && (
+        <div id="mobile-navigation" className="border-t border-[var(--line)] bg-[var(--paper)] px-6 py-3 md:hidden">
+          <div className="container-wide flex flex-col gap-0.5">
+            {links.map((link) => (
+              <a key={link.href} href={link.href} onClick={closeMenu} className="py-2.5 text-sm font-medium text-[var(--ink)]">{link.label}</a>
+            ))}
+            <a href="/pdfs/Resume-Goran-Skaljac.pdf" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="mt-1 inline-flex items-center gap-2 border-t border-[var(--line)] pt-3 text-sm font-semibold text-[var(--accent)]">
+              View résumé <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 };
 
 export default Sidenav;
