@@ -209,27 +209,130 @@ function SectionHeading({ index, eyebrow, title, description }) {
 function ProjectScreenshotGallery({ screenshots, projectTitle }) {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
+  const pointersRef = useRef(new Map());
+  const gestureRef = useRef({ mode: "idle", startX: 0, startY: 0, lastX: 0, lastY: 0, startDistance: 0, startScale: 1, startOffsetX: 0, startOffsetY: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [zoom, setZoom] = useState({ scale: 1, x: 0, y: 0 });
   const activeScreenshot = screenshots[activeIndex];
+
+  const resetZoom = () => setZoom({ scale: 1, x: 0, y: 0 });
 
   const openViewer = (index, event) => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     triggerRef.current = event.currentTarget;
     setActiveIndex(index);
+    resetZoom();
     dialog.showModal();
   };
 
   const closeViewer = () => {
     if (dialogRef.current?.open) dialogRef.current.close();
+    pointersRef.current.clear();
+    resetZoom();
   };
 
   const showPrevious = () => {
     setActiveIndex((current) => (current - 1 + screenshots.length) % screenshots.length);
+    pointersRef.current.clear();
+    resetZoom();
   };
 
   const showNext = () => {
     setActiveIndex((current) => (current + 1) % screenshots.length);
+    pointersRef.current.clear();
+    resetZoom();
+  };
+
+  const distanceBetweenPointers = (points) => {
+    const [first, second] = [...points.values()];
+    return Math.hypot(second.x - first.x, second.y - first.y);
+  };
+
+  const handleImagePointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const points = pointersRef.current;
+    if (points.size === 2) {
+      gestureRef.current = {
+        ...gestureRef.current,
+        mode: "pinch",
+        startDistance: Math.max(1, distanceBetweenPointers(points)),
+        startScale: zoom.scale,
+        startOffsetX: zoom.x,
+        startOffsetY: zoom.y,
+      };
+    } else if (points.size === 1) {
+      gestureRef.current = {
+        ...gestureRef.current,
+        mode: "single",
+        startX: event.clientX,
+        startY: event.clientY,
+        lastX: event.clientX,
+        lastY: event.clientY,
+        startOffsetX: zoom.x,
+        startOffsetY: zoom.y,
+      };
+    }
+  };
+
+  const handleImagePointerMove = (event) => {
+    if (!pointersRef.current.has(event.pointerId)) return;
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const points = pointersRef.current;
+    const gesture = gestureRef.current;
+
+    if (points.size >= 2 && gesture.mode === "pinch") {
+      const nextScale = Math.min(4, Math.max(1, gesture.startScale * distanceBetweenPointers(points) / gesture.startDistance));
+      setZoom({ scale: nextScale, x: gesture.startOffsetX, y: gesture.startOffsetY });
+      return;
+    }
+
+    if (points.size === 1 && gesture.mode === "single" && zoom.scale > 1) {
+      const dx = event.clientX - gesture.startX;
+      const dy = event.clientY - gesture.startY;
+      setZoom({
+        scale: zoom.scale,
+        x: gesture.startOffsetX + dx,
+        y: gesture.startOffsetY + dy,
+      });
+      gestureRef.current.lastX = event.clientX;
+      gestureRef.current.lastY = event.clientY;
+    }
+  };
+
+  const finishImagePointer = (event) => {
+    const gesture = gestureRef.current;
+    const hadMultiplePointers = pointersRef.current.size > 1;
+    pointersRef.current.delete(event.pointerId);
+
+    if (hadMultiplePointers) {
+      gestureRef.current.mode = "idle";
+      setZoom((current) => current.scale < 1.08 ? { scale: 1, x: 0, y: 0 } : current);
+      return;
+    }
+
+    if (gesture.mode === "single" && zoom.scale <= 1.02) {
+      const deltaX = event.clientX - gesture.startX;
+      const deltaY = event.clientY - gesture.startY;
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+        if (deltaX < 0) showNext();
+        else showPrevious();
+      }
+    }
+    gestureRef.current.mode = "idle";
+  };
+
+  const handleImageDoubleClick = (event) => {
+    if (zoom.scale > 1) {
+      resetZoom();
+      return;
+    }
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - (bounds.left + bounds.width / 2);
+    const y = event.clientY - (bounds.top + bounds.height / 2);
+    setZoom({ scale: 2.4, x: -x * 1.4, y: -y * 1.4 });
   };
 
   const handleViewerKeyDown = (event) => {
@@ -241,6 +344,7 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
       event.preventDefault();
       showNext();
     }
+    if (event.key === "0" || event.key === "Escape") resetZoom();
   };
 
   return (
@@ -296,6 +400,14 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
               key={activeScreenshot.src}
               src={activeScreenshot.src}
               alt={activeScreenshot.alt}
+              draggable="false"
+              style={{ transform: `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})` }}
+              onPointerDown={handleImagePointerDown}
+              onPointerMove={handleImagePointerMove}
+              onPointerUp={finishImagePointer}
+              onPointerCancel={finishImagePointer}
+              onDoubleClick={handleImageDoubleClick}
+              aria-label="Pinch to zoom, drag to pan, swipe to change screenshots, double-click to reset"
             />
             <button type="button" className="project-screenshot-nav" onClick={showNext} aria-label="Next screenshot">
               <FiChevronRight aria-hidden="true" />
@@ -304,6 +416,7 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
           <span className="project-screenshot-viewer-count" aria-live="polite" aria-atomic="true">
             {String(activeIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}
           </span>
+          <span className="project-screenshot-gesture-hint" aria-hidden="true">Pinch to zoom · Drag to pan · Swipe to navigate</span>
         </div>
       </dialog>
     </>
