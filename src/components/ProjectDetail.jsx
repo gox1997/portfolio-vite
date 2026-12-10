@@ -213,6 +213,7 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
   const gestureRef = useRef({ mode: "idle", startX: 0, startY: 0, lastX: 0, lastY: 0, startDistance: 0, startScale: 1, startOffsetX: 0, startOffsetY: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoom, setZoom] = useState({ scale: 1, x: 0, y: 0 });
+  const [magnifier, setMagnifier] = useState(null);
   const activeScreenshot = screenshots[activeIndex];
 
   const resetZoom = () => setZoom({ scale: 1, x: 0, y: 0 });
@@ -229,18 +230,21 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
   const closeViewer = () => {
     if (dialogRef.current?.open) dialogRef.current.close();
     pointersRef.current.clear();
+    setMagnifier(null);
     resetZoom();
   };
 
   const showPrevious = () => {
     setActiveIndex((current) => (current - 1 + screenshots.length) % screenshots.length);
     pointersRef.current.clear();
+    setMagnifier(null);
     resetZoom();
   };
 
   const showNext = () => {
     setActiveIndex((current) => (current + 1) % screenshots.length);
     pointersRef.current.clear();
+    setMagnifier(null);
     resetZoom();
   };
 
@@ -323,6 +327,24 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
     }
     gestureRef.current.mode = "idle";
   };
+
+  const handleMagnifierMove = (event) => {
+    if (event.pointerType === "touch" || window.matchMedia("(hover: none)").matches) return;
+    const image = event.currentTarget;
+    const bounds = image.getBoundingClientRect();
+    const stage = image.closest(".project-screenshot-dialog-stage");
+    const stageBounds = stage.getBoundingClientRect();
+    const x = Math.min(bounds.width, Math.max(0, event.clientX - bounds.left));
+    const y = Math.min(bounds.height, Math.max(0, event.clientY - bounds.top));
+    setMagnifier({
+      left: event.clientX - stageBounds.left,
+      top: event.clientY - stageBounds.top,
+      backgroundPosition: `${(x / bounds.width) * 100}% ${(y / bounds.height) * 100}%`,
+      backgroundSize: "220% 220%",
+    });
+  };
+
+  const hideMagnifier = () => setMagnifier(null);
 
   const handleImageDoubleClick = (event) => {
     if (zoom.scale > 1) {
@@ -407,8 +429,23 @@ function ProjectScreenshotGallery({ screenshots, projectTitle }) {
               onPointerUp={finishImagePointer}
               onPointerCancel={finishImagePointer}
               onDoubleClick={handleImageDoubleClick}
+              onMouseMove={handleMagnifierMove}
+              onMouseLeave={hideMagnifier}
               aria-label="Pinch to zoom, drag to pan, swipe to change screenshots, double-click to reset"
             />
+            {magnifier && (
+              <span
+                className="project-screenshot-magnifier"
+                aria-hidden="true"
+                style={{
+                  left: magnifier.left,
+                  top: magnifier.top,
+                  backgroundImage: `url("${activeScreenshot.src}")`,
+                  backgroundPosition: magnifier.backgroundPosition,
+                  backgroundSize: magnifier.backgroundSize,
+                }}
+              />
+            )}
             <button type="button" className="project-screenshot-nav" onClick={showNext} aria-label="Next screenshot">
               <FiChevronRight aria-hidden="true" />
             </button>
