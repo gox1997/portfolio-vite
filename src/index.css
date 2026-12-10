@@ -82,8 +82,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .project-detail-headline { max-width: 650px; margin-top: 24px; color: var(--ink); font: 600 clamp(1.25rem, 2.4vw, 1.8rem)/1.35 var(--display); letter-spacing: -.035em; }
 .project-detail-summary { max-width: 620px; margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.85; }
 .project-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
-.project-detail-visual { overflow: hidden; margin: 0; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 70px rgba(0,0,0,.2); }
-.project-detail-visual img { display: block; width: 100%; max-height: 440px; aspect-ratio: 1.18 / 1; object-fit: cover; object-position: top center; }
 .project-detail-visual figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 15px; color: var(--muted); font: 500 9px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .project-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-block: 1px solid var(--line); }
 .project-facts > div { display: flex; flex-direction: column; gap: 9px; padding: 21px 24px; border-right: 1px solid var(--line); }
@@ -172,23 +170,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 button, [role="button"], .button-primary, .button-secondary, .project-next-link {
   border-radius: 12px;
 }
-.project-detail-visual {
-  border-radius: 18px;
-  background: linear-gradient(145deg, #17242c, #0d151b);
-}
-.project-detail-visual img {
-  width: 100%;
-  height: clamp(260px, 34vw, 440px);
-  max-height: none;
-  aspect-ratio: 16 / 10;
-  padding: 16px;
-  object-fit: contain;
-  object-position: center;
-  background: radial-gradient(ellipse at 50% 45%, rgba(65, 87, 91, .22), transparent 72%);
-}
-.project-detail-visual figcaption {
-  border-top: 1px solid rgba(167, 181, 189, .12);
-}
 .project-stack li {
   border-radius: 8px;
 }
@@ -206,10 +187,6 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   border-radius: 12px;
 }
 @media (max-width: 600px) {
-  .project-detail-visual img {
-    height: clamp(220px, 62vw, 320px);
-    padding: 10px;
-  }
 }
 
 
@@ -902,6 +879,7 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 .project-screenshot-trigger .project-screenshot-image {
   position: relative;
   display: block;
+  min-height: 0;
   overflow: hidden;
   padding: 0;
   background: #f3f5f2;
