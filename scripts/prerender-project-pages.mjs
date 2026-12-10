@@ -87,7 +87,7 @@ for (const project of projects) {
 
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "SoftwareSourceCode",
     name: project.title,
     headline: project.headline,
     description: project.description,
