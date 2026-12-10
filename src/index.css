@@ -852,15 +852,82 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
 }
 
 
-/* Screenshot gallery: square, uncropped captures inside one restrained card surface. */
+/* Unified screenshot presentation: softly rounded captures with breathing room. */
+.project-detail-visual,
+.project-card-visual,
 .site-shell .project-screenshot-card {
   min-width: 0;
+  padding: 12px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(167, 181, 189, .22);
   border-radius: 18px;
-  background: var(--surface);
+  background: #192832;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+  transition: transform 280ms cubic-bezier(.2, .75, .25, 1),
+    border-color 280ms ease, box-shadow 280ms ease;
 }
-.site-shell .project-screenshot-trigger {
+.project-detail-visual:hover,
+.project-card-visual:hover,
+.site-shell .project-screenshot-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 243, 106, .42);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .28);
+}
+.project-detail-visual img,
+.project-card-image img,
+.project-screenshot-trigger .project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 6px;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 420ms cubic-bezier(.2, .75, .25, 1);
+}
+.project-card-image {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f3f5f2;
+}
+.project-card-visual:hover .project-card-image img,
+.project-detail-visual:hover img,
+.project-screenshot-trigger:hover .project-screenshot-image img,
+.project-screenshot-trigger:focus-visible .project-screenshot-image img {
+  transform: scale(1.012);
+}
+.project-detail-visual {
+  margin: 0;
+  padding: 14px;
+}
+.project-detail-visual img {
+  background: #f3f5f2;
+}
+.project-detail-visual figcaption {
+  padding: 13px 3px 2px;
+}
+.project-card-visual {
+  display: block;
+  padding: 12px;
+}
+.project-card-image {
+  background: transparent;
+}
+.project-card-caption {
+  padding: 13px 2px 1px;
+}
+.site-shell .project-screenshot-card {
+  padding: 0;
+  background: #192832;
+}
+.site-shell .project-screenshot-card:hover {
+  transform: translateY(-2px);
+}
+.site-shell .project-screenshot-trigger,
+.site-shell .project-screenshot-featured .project-screenshot-trigger {
   display: block;
   width: 100%;
   padding: 12px;
@@ -882,25 +949,16 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   min-height: 0;
   overflow: hidden;
   padding: 0;
+  border-radius: 6px;
   background: #f3f5f2;
 }
 .project-screenshot-trigger .project-screenshot-image img {
-  display: block;
-  width: 100%;
-  height: auto;
   max-height: 520px;
-  border: 0;
-  border-radius: 0;
-  object-fit: contain;
   object-position: top center;
-  transform: scale(1);
-  transition: transform 650ms cubic-bezier(.2, .75, .25, 1);
 }
-.project-screenshot-trigger:hover .project-screenshot-image img,
-.project-screenshot-trigger:focus-visible .project-screenshot-image img {
-  transform: scale(1.025);
+.project-screenshot-card figcaption {
+  border-top: 1px solid rgba(167, 181, 189, .12);
 }
-.project-screenshot-featured .project-screenshot-trigger { padding: 14px; }
 .project-screenshot-zoom {
   position: absolute;
   right: 14px;
@@ -924,26 +982,19 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   opacity: 1;
   transform: translateY(0);
 }
+.project-screenshot-dialog {
+  border-radius: 20px;
+}
+.project-screenshot-dialog::backdrop {
+  background: rgba(3, 8, 12, .68);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%);
+}
 .project-screenshot-dialog-stage img {
   border: 0;
-  border-radius: 0;
+  border-radius: 6px;
   background: #f3f5f2;
 }
-@media (max-width: 700px) {
-  .site-shell .project-screenshot-card { border-radius: 16px; }
-  .site-shell .project-screenshot-trigger,
-  .project-screenshot-featured .project-screenshot-trigger { padding: 8px; }
-  .project-screenshot-trigger .project-screenshot-image img { max-height: none; }
-  .project-screenshot-zoom { right: 10px; bottom: 10px; opacity: 1; transform: none; }
-}
-@media (hover: none) {
-  .project-screenshot-zoom { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-screenshot-trigger .project-screenshot-image img { transition: none; }
-}
-
-/* Shared-element transition: the clicked thumbnail grows into the viewer image. */
 ::view-transition-group(screenshot-zoom) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(.2, .75, .25, 1);
@@ -963,10 +1014,44 @@ button, [role="button"], .button-primary, .button-secondary, .project-next-link 
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 @media (max-width: 700px) {
+  .project-detail-visual,
+  .project-card-visual { padding: 8px; border-radius: 15px; }
+  .site-shell .project-screenshot-card { border-radius: 15px; }
+  .site-shell .project-screenshot-trigger,
+  .site-shell .project-screenshot-featured .project-screenshot-trigger { padding: 8px; }
+  .project-screenshot-trigger .project-screenshot-image img { max-height: none; }
+  .project-screenshot-zoom { right: 10px; bottom: 10px; opacity: 1; transform: none; }
+  .project-screenshot-dialog { width: calc(100vw - 16px); max-height: 96dvh; border-radius: 16px; }
+  .project-screenshot-dialog-shell { max-height: 96dvh; }
+  .project-screenshot-dialog-header,
+  .project-screenshot-dialog-footer { padding: 13px 14px; }
+  .project-screenshot-dialog-stage {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 5px;
+    padding: 10px 7px;
+  }
+  .project-screenshot-nav,
+  .project-screenshot-close { width: 36px; height: 36px; flex-basis: 36px; }
+  .project-screenshot-dialog-stage img { max-height: calc(96dvh - 175px); }
+  .project-screenshot-dialog-footer p { font-size: 12px; }
   ::view-transition-group(screenshot-zoom) { animation-duration: 320ms; }
   .project-screenshot-dialog[open] { animation-duration: 220ms; }
 }
+@media (hover: none) {
+  .project-screenshot-zoom { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .project-detail-visual,
+  .project-card-visual,
+  .site-shell .project-screenshot-card,
+  .project-detail-visual img,
+  .project-card-image img,
+  .project-screenshot-trigger .project-screenshot-image img,
+  .project-screenshot-zoom,
+  .project-screenshot-close,
+  .project-screenshot-nav {
+    transition: none;
+  }
   ::view-transition-group(screenshot-zoom) { animation-duration: 1ms; }
   .project-screenshot-dialog[open] { animation: none; }
 }
