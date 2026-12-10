@@ -1010,7 +1010,7 @@ button, [role="button"] { border-radius: 999px; }
   height: auto;
   max-height: 470px;
   border: 1px solid rgba(167, 181, 189, .18);
-  border-radius: 12px;
+  border-radius: 0;
   object-fit: contain;
   object-position: top center;
   transform: scale(1);
@@ -1071,4 +1071,33 @@ button, [role="button"] { border-radius: 999px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-screenshot-trigger .project-screenshot-image img { transition: none; }
+}
+
+
+/* Shared-element transition: the clicked thumbnail grows into the viewer image. */
+::view-transition-group(screenshot-zoom) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.2, .75, .25, 1);
+}
+::view-transition-old(screenshot-zoom),
+::view-transition-new(screenshot-zoom) {
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  animation: none;
+}
+.project-screenshot-dialog[open] {
+  animation: screenshot-dialog-enter 260ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@keyframes screenshot-dialog-enter {
+  from { opacity: 0; transform: scale(.975) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (max-width: 700px) {
+  ::view-transition-group(screenshot-zoom) { animation-duration: 320ms; }
+  .project-screenshot-dialog[open] { animation-duration: 220ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(screenshot-zoom) { animation-duration: 1ms; }
+  .project-screenshot-dialog[open] { animation: none; }
 }
