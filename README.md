@@ -107,6 +107,16 @@ The project uses Vite and client-side route selection for case-study pages. Verc
 
 The production site is deployed at `https://portfolio-vite-dun.vercel.app/`. If the domain changes, update the canonical URL, Open Graph URLs, structured data, sitemap and robots references together.
 
+## Project-page prerendering
+
+The production build runs a small Node.js post-build step after Vite. It writes a static `dist/projects/<slug>/index.html` for each case study, with route-specific title, description, canonical URL, Open Graph and Twitter metadata, plus `CreativeWork` structured data. Each generated route also contains a concise no-JavaScript fallback. The React application continues to hydrate on the same project URL.
+
+This makes social-preview metadata available in the initial HTML response instead of relying on a client-side React effect. The page body itself is still rendered by the client application; this is static metadata prerendering, not full React server-side rendering.
+
+## Screenshot viewer interactions
+
+The Property Booking Manager gallery includes a responsive image viewer. On touch devices, visitors can pinch to zoom, drag a zoomed image to inspect details, double-tap/double-click to toggle zoom, and swipe horizontally to move between screenshots when the image is at its fitted size. Desktop users retain the close button, previous/next controls and keyboard navigation. Reduced-motion preferences are respected.
+
 ## Accessibility
 
 - Semantic page landmarks and heading structure.
